@@ -1,0 +1,8 @@
+interface:
+  display_name: "Content Engine"
+  short_description: "Social content workflow for Codex repos"
+  brand_color: "#3FB8C9"
+  default_prompt: "Use $content-engine to turn my source into review-ready social posts with my reusable brand brief."
+
+policy:
+  allow_implicit_invocation: true

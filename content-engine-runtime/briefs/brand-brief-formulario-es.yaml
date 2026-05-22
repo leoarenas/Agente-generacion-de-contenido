@@ -1,0 +1,94 @@
+nombre_de_marca: "Leonardo Arenas"
+nombre_del_referente: "Leonardo Arenas"
+posicionamiento_en_una_frase: "Especialista en Operaciones, Transformacion digital, Automatizacion e Inteligencia Artificial aplicada a empresas."
+
+audiencia:
+  publico_principal: "Duenos de pymes, gerentes y responsables de operaciones"
+  rol_del_cliente_o_contacto: "Dueno de empresa, puesto gerencial o responsable de operaciones"
+  industria_o_rubro: "Principalmente retail"
+  tamano_de_empresa_o_tipo_de_cliente: "Pymes"
+
+problemas_que_resolvemos:
+  - "Liderazgo y ordenamiento de equipos para mejorar la ejecucion operativa"
+  - "Mejora de circuitos administrativos que hoy frenan el negocio"
+  - "Desarrollo de soluciones orientadas a resultados concretos de negocio"
+  - "Implementacion de transformacion digital, automatizacion e IA aplicada con foco practico"
+
+diferenciales:
+  - "Asesoramiento tecnico real, no solo venta"
+  - "Experiencia y conocimientos del negocio"
+  - "Experiencia concreta en el rubro retail"
+
+convicciones_fuertes:
+  - "La experiencia y el conocimiento del rubro retail"
+  - "La tecnologia tiene valor cuando mejora la operacion y el resultado del negocio"
+
+tono_y_voz:
+  adjetivos_del_tono:
+    - "Profesional"
+    - "Cercano"
+    - "Claro"
+    - "Confiable"
+  cosas_que_no_quiero_transmitir:
+    - "Soberbios"
+    - "Demasiado vendedores"
+    - "Llenos de tecnicismos"
+    - "Como una marca lejana o corporativa de mas"
+
+temas:
+  temas_principales:
+    - "Consejos tecnicos simples"
+    - "Capacitaciones"
+    - "Casos reales y soluciones concretas"
+    - "Automatizacion"
+    - "Inteligencia Artificial aplicada a negocios"
+  temas_que_no_quiero_tocar:
+    - "Politica"
+    - "Memes o humor forzado"
+    - "Comparaciones agresivas con competidores"
+    - "Promesas tecnicas que no podamos respaldar"
+
+prueba_y_casos_reales:
+  casos:
+    - titulo_del_caso: "Trayectoria en el rubro"
+      problema_inicial: "Las empresas necesitan acompanamiento de alguien que entienda la operacion real y no solo la teoria."
+      resultado_logrado: "Mas de 20 anos en el rubro."
+    - titulo_del_caso: "Experiencia en distintos tipos de clientes"
+      problema_inicial: "Los negocios necesitan soluciones que funcionen en distintos contextos."
+      resultado_logrado: "Participamos en proyectos grandes y tambien atendemos clientes minoristas."
+
+llamado_a_la_accion:
+  principal: "Que nos deje un comentario o escriba al WhatsApp del perfil para pedir presupuesto o asesoramiento."
+  secundario: "Contactar para conversar sobre operaciones, automatizacion, transformacion digital o IA aplicada al negocio."
+
+canales:
+  redes_activas_hoy:
+    - LinkedIn
+    - Instagram
+    - Facebook
+  redes_prioritarias:
+    - LinkedIn
+    - Instagram
+
+direccion_visual:
+  estilo_visual: "Profesional, limpio, moderno y ordenado. Mucho blanco, negro institucional y magenta vibrante con alto contraste."
+  colores_de_marca:
+    - "Magenta / fucsia #F20DFA"
+    - "Negro institucional / grafito #111111"
+    - "Rosa lavanda de acento #F3B6F6"
+    - "Blanco #FFFFFF"
+  elementos_visuales_recurrentes:
+    - "Fotos reales o recortes de personas con look ejecutivo"
+    - "Iconos lineales simples en negro y magenta"
+    - "Titulares en sans-serif geometrica pesada estilo Montserrat"
+    - "Textos de apoyo en sans-serif limpia estilo Montserrat o Inter"
+    - "Composiciones limpias, ordenadas y de alto contraste"
+
+notas_adicionales: "Comunicar mas fuerte capacitaciones, atencion a empresas y soluciones sobre automatizacion e Inteligencia Artificial aplicada a los negocios. Bajar el foco en promociones y reforzar asesoramiento, confianza y soluciones."
+
+ajustes_editoriales_futuros:
+  - "Usar hooks mas agresivos que corten el scroll."
+  - "Generar mas tension narrativa desafiando creencias."
+  - "Escribir con frases mas cortas y mas aire visual."
+  - "Transmitir mas autoridad implicita y menos explicacion."
+  - "Cerrar con CTAs orientados a opinion para generar comentarios."
