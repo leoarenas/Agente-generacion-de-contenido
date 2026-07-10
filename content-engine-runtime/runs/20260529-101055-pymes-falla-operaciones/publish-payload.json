@@ -1,0 +1,14 @@
+{
+  "profile": "cuenta_personal",
+  "channels": [
+    "linkedin",
+    "instagram"
+  ],
+  "title": "Las PyMEs no fallan por esfuerzo.",
+  "caption": "La mayoría de las PyMEs no falla por falta de esfuerzo.\n\nFalla por falta de estructura.\n\nTrabajan mucho.\n\nCorren todo el día.\n\nApagan incendios.\n\nResuelven sobre la marcha.\n\nY aun así, sienten que la empresa nunca termina de ordenarse.\n\nEse es el punto.\n\nEl problema no suele ser la actitud.\n\nEl problema suele ser operativo.\n\nLa mayoría de las PyMEs empieza a romperse cuando:\n\n- todo depende del dueño\n- los procesos viven en la cabeza de alguien\n- cada área trabaja con criterios distintos\n- no hay seguimiento real\n- los errores se repiten porque nadie rediseña la base\n\nEntonces pasa lo de siempre:\n\n- más retrabajo\n- más demoras\n- más desgaste\n- menos control\n- menos capacidad de crecer con orden\n\nMuchas empresas creen que su problema es de ventas.\n\nO de tecnología.\n\nO de gente.\n\nY a veces no.\n\nA veces el problema es que la operación nunca fue diseñada para escalar.\n\nNo alcanza con trabajar más.\n\nNo alcanza con sumar herramientas.\n\nNo alcanza con tener buena voluntad.\n\nHace falta estructura.\n\nProcesos.\n\nRoles claros.\n\nSeguimiento.\n\nCriterio común.\n\nPorque cuando la operación falla, la empresa entera se vuelve más frágil.\n\n¿Hoy ves más en tu empresa falta de tecnología...\no falta de estructura operativa?\n\n#PyMEs #Operaciones #Procesos #TransformacionDigital #GestionEmpresarial",
+  "image_path": "D:\\Documents\\Agente generacion de contenido\\content-engine-runtime\\runs\\20260529-101055-pymes-falla-operaciones\\assets\\carousel-simple\\slide-01-cover-simple.png",
+  "image_prompt": "Carrusel e imagenes con variante visual simple por defecto: fondo blanco, alto contraste, titulares dominantes, una idea principal por placa, menos elementos, menos bloques, menos iconografia, menos texto y mas aire visual.",
+  "cta": "¿Hoy ves más en tu empresa falta de tecnología... o falta de estructura operativa?",
+  "status": "approved",
+  "notes": "Publicar la corrida vigente usando la variante simple como imagen principal. Instagram puede fallar si el perfil no esta configurado en Upload-Post."
+}

@@ -38,4 +38,4 @@ Optional. Leave blank if you want angles proposed first.
 
 ## CTA Constraints
 
-Optional.
+Optional. If the CTA is a question, prefer second-person phrasing such as "tu empresa" or "tu operacion" instead of generic wording like "una PyME".

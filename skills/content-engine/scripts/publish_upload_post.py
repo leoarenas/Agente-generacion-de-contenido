@@ -7,6 +7,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+import urllib.error
 import uuid
 from pathlib import Path
 
@@ -81,14 +82,29 @@ def http_json(url: str, api_key: str, data: bytes | None = None, content_type: s
     if content_type:
         headers["Content-Type"] = content_type
     request = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return response.status, json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            return response.status, json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raw_body = exc.read().decode("utf-8", errors="replace")
+        try:
+            payload = json.loads(raw_body)
+        except json.JSONDecodeError:
+            payload = {"error": raw_body or exc.reason}
+        return exc.code, payload
 
 
-def extract_section(drafts_text: str, section_name: str, next_section_name: str) -> str:
+def extract_section(
+    drafts_text: str,
+    section_name: str,
+    next_section_name: str | None = None,
+) -> str:
     start = drafts_text.index(section_name)
-    end = drafts_text.index(next_section_name)
-    section = drafts_text[start:end]
+    if next_section_name and next_section_name in drafts_text[start + len(section_name) :]:
+        end = drafts_text.index(next_section_name, start + len(section_name))
+        section = drafts_text[start:end]
+    else:
+        section = drafts_text[start:]
     lines = section.splitlines()[2:]
     return normalize_text("\n".join(lines).strip())
 
@@ -120,7 +136,11 @@ def main() -> int:
     if not image_path.exists():
         raise SystemExit(f"Image file not found: {image_path}")
 
-    title = normalize_text("Optimización Energética Inteligente")
+    raw_title = payload.get("title", "") or payload.get("headline", "")
+    if raw_title:
+        title = normalize_text(raw_title)
+    else:
+        title = normalize_text("Publicacion")
     linkedin_caption = normalize_text(payload["caption"])
     instagram_caption = extract_section(drafts_text, "## Instagram", "## Facebook")
     user = choose_user(env, args.platform)

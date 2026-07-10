@@ -58,8 +58,8 @@ prueba_y_casos_reales:
       resultado_logrado: "Participamos en proyectos grandes y tambien atendemos clientes minoristas."
 
 llamado_a_la_accion:
-  principal: "Que nos deje un comentario o escriba al WhatsApp del perfil para pedir presupuesto o asesoramiento."
-  secundario: "Contactar para conversar sobre operaciones, automatizacion, transformacion digital o IA aplicada al negocio."
+  principal: "Abrir conversacion publica en comentarios a partir de una experiencia, opinion o consecuencia operativa real."
+  secundario: "Contactar para conversar sobre operaciones, automatizacion, transformacion digital o IA aplicada al negocio cuando la pieza tenga un objetivo mas comercial."
 
 canales:
   redes_activas_hoy:
@@ -71,24 +71,34 @@ canales:
     - Instagram
 
 direccion_visual:
-  estilo_visual: "Profesional, limpio, moderno y ordenado. Mucho blanco, negro institucional y magenta vibrante con alto contraste."
+  estilo_visual: "Profesional, limpio, moderno y ordenado. Mucho blanco, negro institucional y magenta vibrante con alto contraste. Para futuras corridas, priorizar una variante visual mas simple, con menos elementos y mas aire para la lectura. No incluir por defecto encabezados superiores con nombre, cargo o descriptor de marca dentro de las placas."
   colores_de_marca:
     - "Magenta / fucsia #F20DFA"
     - "Negro institucional / grafito #111111"
     - "Rosa lavanda de acento #F3B6F6"
     - "Blanco #FFFFFF"
   elementos_visuales_recurrentes:
-    - "Fotos reales o recortes de personas con look ejecutivo"
-    - "Iconos lineales simples en negro y magenta"
+    - "Placas tipograficas con titulares grandes y dominantes"
+    - "Iconos lineales simples en negro y magenta, usados con moderacion"
     - "Titulares en sans-serif geometrica pesada estilo Montserrat"
     - "Textos de apoyo en sans-serif limpia estilo Montserrat o Inter"
-    - "Composiciones limpias, ordenadas y de alto contraste"
+    - "Composiciones limpias, ordenadas, de alto contraste y con mucho espacio en blanco"
+    - "Una sola idea principal por placa"
+    - "Muy pocos bullets o bloques por imagen"
+    - "Marca resuelta desde color, composicion y tipografia, sin headers superiores por defecto"
 
-notas_adicionales: "Comunicar mas fuerte capacitaciones, atencion a empresas y soluciones sobre automatizacion e Inteligencia Artificial aplicada a los negocios. Bajar el foco en promociones y reforzar asesoramiento, confianza y soluciones."
+notas_adicionales: "Comunicar mas fuerte capacitaciones, atencion a empresas y soluciones sobre automatizacion e Inteligencia Artificial aplicada a los negocios. Bajar el foco en promociones y reforzar asesoramiento, confianza y soluciones. Para las proximas imagenes, evitar piezas cargadas y tomar como default una linea mas simple, mas sintetica y mas facil de leer. Evitar encabezados tipo firma o nameplate en la parte superior de las placas."
 
 ajustes_editoriales_futuros:
   - "Usar hooks mas agresivos que corten el scroll."
   - "Generar mas tension narrativa desafiando creencias."
   - "Escribir con frases mas cortas y mas aire visual."
   - "Transmitir mas autoridad implicita y menos explicacion."
-  - "Cerrar con CTAs orientados a opinion para generar comentarios."
+  - "Cerrar con CTAs orientados a opinion, recuerdo o experiencia concreta para generar comentarios."
+  - "En imagenes y carruseles, priorizar simplicidad, menos carga visual y mas velocidad de lectura."
+  - "Escribir mas como persona experta que como consultor abstracto."
+  - "Llevar las publicaciones de LinkedIn hacia problema, historia, aprendizaje y solucion."
+  - "Hablar mas de consecuencias humanas y de negocio que de conceptos tecnicos."
+  - "Usar polarizacion controlada para generar debate sin sonar agresivo."
+  - "Priorizar casos reales, opinion fuerte y aprendizaje practico por sobre explicacion tecnica pura."
+  - "Agregar emojis con moderacion en hooks, enumeraciones y CTAs para destacar puntos clave sin perder claridad ni tono profesional."

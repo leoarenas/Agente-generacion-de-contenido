@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Autodiagnostico | Tareas repetitivas y automatizacion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1f3;
+      --surface: #ffffff;
+      --surface-soft: #fbf8fa;
+      --ink: #151515;
+      --muted: #665f67;
+      --line: rgba(21, 21, 21, 0.08);
+      --accent: #ff31d2;
+      --accent-deep: #d70baa;
+      --accent-soft: rgba(255, 49, 210, 0.1);
+      --dark: #0f0f10;
+      --shadow: 0 22px 48px rgba(17, 10, 16, 0.08);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --container: 1120px;
+      --font-display: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      --font-body: "Manrope", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(255, 49, 210, 0.08), transparent 28%),
+        linear-gradient(180deg, #faf8fa 0%, #f3eff2 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container,
+    .topbar-inner {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #171717, #242424);
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff8de7, #ff31d2);
+      transform: rotate(45deg);
+      transform-origin: center;
+    }
+
+    .brand-mark::before {
+      width: 14px;
+      top: 7px;
+      right: 7px;
+    }
+
+    .brand-mark::after {
+      width: 22px;
+      right: 4px;
+      bottom: 8px;
+    }
+
+    .brand-copy {
+      text-align: center;
+      font-family: var(--font-display);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy span {
+      display: block;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      padding: 34px 0 34px;
+    }
+
+    .hero-panel,
+    .highlight-panel,
+    .result-panel {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-panel {
+      padding: clamp(26px, 5vw, 52px);
+      position: relative;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -120px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 49, 210, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: 8%;
+      bottom: -100px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, rgba(247, 239, 245, 0.9), rgba(241, 215, 235, 0.45));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: -0.035em;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.02;
+      max-width: 12ch;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.06;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.18;
+    }
+
+    .accent { color: var(--accent); }
+
+    .lead {
+      margin: 18px 0 0;
+      max-width: 60ch;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .lead strong,
+    .section-copy strong {
+      color: var(--ink);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      box-shadow: 0 12px 28px rgba(255, 49, 210, 0.24);
+    }
+
+    .btn-secondary {
+      background: #f4edf2;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.05);
+    }
+
+    .microcopy {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: #8b828a;
+    }
+
+    .section { padding: 26px 0; }
+
+    .section-heading {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .section-copy {
+      margin: 12px auto 0;
+      max-width: 78ch;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .grid-3,
+    .grid-4,
+    .grid-2 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card,
+    .checklist-card,
+    .result-card,
+    .summary-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .card,
+    .checklist-card,
+    .summary-card {
+      padding: 22px;
+    }
+
+    .card p,
+    .checklist-card p,
+    .summary-card p,
+    .result-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .list li + li { margin-top: 7px; }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: linear-gradient(180deg, #fff 0%, #fcf8fb 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--line);
+      box-shadow: inset 0 0 0 1px rgba(255, 49, 210, 0.04);
+    }
+
+    .step-number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: #7a6f79;
+      margin-bottom: 10px;
+    }
+
+    .checklist-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .checklist-group + .checklist-group {
+      margin-top: 18px;
+    }
+
+    .group-title {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .option-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 14px 14px 12px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(20, 20, 20, 0.05);
+    }
+
+    .option input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      transform: scale(1.15);
+      flex: 0 0 auto;
+    }
+
+    .option span {
+      display: block;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .option strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .score-box {
+      padding: 22px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #fff 0%, #fcf7fb 100%);
+      border: 1px solid rgba(255, 49, 210, 0.12);
+      position: sticky;
+      top: 18px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .score-meter {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .meter-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #eee7ec;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff78e3, #ff31d2);
+      transition: width 260ms ease;
+    }
+
+    .result-panel {
+      padding: clamp(24px, 4vw, 34px);
+    }
+
+    .result-header {
+      margin-bottom: 18px;
+    }
+
+    .result-badge {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .result-summary {
+      display: grid;
+      gap: 16px;
+    }
+
+    .result-card {
+      padding: 18px;
+      background: linear-gradient(180deg, #fff 0%, #fcf8fb 100%);
+    }
+
+    .result-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .result-card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .result-card ul li + li {
+      margin-top: 5px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .empty-state {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fbf7fa;
+      border: 1px dashed rgba(255, 49, 210, 0.18);
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 28px;
+      background: var(--dark);
+      color: #fff;
+      padding: 28px 0 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .footer-block h3 {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      letter-spacing: 0;
+    }
+
+    .footer-block p,
+    .footer-block a {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .checklist-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .grid-4,
+      .grid-2,
+      .step-grid,
+      .summary-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .score-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container,
+      .topbar-inner {
+        width: min(var(--container), calc(100% - 20px));
+      }
+
+      .grid-3,
+      .grid-4,
+      .grid-2,
+      .step-grid,
+      .summary-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 20px;
+      }
+
+      h1 { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div class="brand-copy">
+        <strong>Guia de Autodiagnostico</strong>
+        <span>Tareas repetitivas y automatizacion</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="eyebrow">Guía práctica para dueños de PyMEs y líderes operativos</div>
+            <h1>¿Qué tareas de tu empresa ya <span class="accent">deberían dejar de hacerse a mano</span>?</h1>
+            <p class="lead">
+              Esta guía de autodiagnóstico está pensada para ayudarte a identificar
+              <strong>qué tareas repetitivas pueden estar necesitando automatización</strong>
+              dentro de tu empresa.
+            </p>
+            <p class="lead">
+              No se trata de arrancar por una herramienta. Se trata de detectar dónde hoy se está
+              perdiendo tiempo, dónde aparecen errores y qué parte de la operación depende demasiado
+              de trabajo manual.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#checklist">Hacer autodiagnóstico</a>
+              <a class="btn btn-secondary" href="#como-usarla">Cómo usar esta guía</a>
+            </div>
+            <div class="microcopy">Al final vas a ver un resultado con las tareas que más probablemente conviene revisar y automatizar primero.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-usarla">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Cómo usar esta <span class="accent">guía de autodiagnóstico</span></h2>
+          <p class="section-copy">
+            La idea es simple: mirar tu operación con criterio, detectar síntomas repetidos y
+            traducirlos en tareas candidatas a automatización.
+          </p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Marcá los síntomas que hoy ves en tu empresa</h3>
+            <p class="lead" style="margin: 8px 0 0; font-size: 0.97rem;">Pensá en demoras, errores, seguimientos, carga manual y tareas que se repiten demasiado.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>Indicá en qué áreas aparece más ese problema</h3>
+            <p class="lead" style="margin: 8px 0 0; font-size: 0.97rem;">Ventas, administración, operaciones, atención al cliente o reportes internos.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Revisá el resultado y priorizá</h3>
+            <p class="lead" style="margin: 8px 0 0; font-size: 0.97rem;">La guía te devuelve qué tareas probablemente conviene revisar y automatizar primero.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3">
+          <article class="card">
+            <h3>Qué suele indicar una tarea automatizable</h3>
+            <ul class="list">
+              <li>Se hace muchas veces por semana.</li>
+              <li>Sigue casi siempre los mismos pasos.</li>
+              <li>No requiere criterio complejo en cada caso.</li>
+              <li>Consume tiempo, pero aporta poco valor si se hace manualmente.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Qué señales suelen aparecer antes</h3>
+            <ul class="list">
+              <li>Demoras para responder o actualizar información.</li>
+              <li>Errores por copiar y pegar datos.</li>
+              <li>Seguimientos que dependen de una persona.</li>
+              <li>Reportes que se arman a mano todos los días, semanas o meses.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Qué buscar en el resultado final</h3>
+            <ul class="list">
+              <li>Tareas repetitivas con alto volumen.</li>
+              <li>Actividades administrativas que frenan otras áreas.</li>
+              <li>Puntos donde el proceso se corta por falta de seguimiento.</li>
+              <li>Acciones manuales que podrían estandarizarse.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Autodiagnóstico: identificá qué tareas pueden estar <span class="accent">necesitando automatización</span></h2>
+          <p class="section-copy">
+            Marcá lo que hoy sucede en tu empresa. No hace falta completar todo perfecto.
+            Alcanzan las señales más claras para obtener una buena orientación.
+          </p>
+        </div>
+
+        <div class="checklist-layout">
+          <div class="checklist-card">
+            <div class="checklist-group">
+              <div class="group-title">Síntomas operativos</div>
+              <div class="option-list">
+                <label class="option"><input type="checkbox" data-map="data_entry reports crm_updates"><span><strong>Se cargan los mismos datos varias veces.</strong> La información pasa por planillas, correos o sistemas distintos.</span></label>
+                <label class="option"><input type="checkbox" data-map="lead_followup reminders customer_responses"><span><strong>Hay seguimientos que dependen de acordarse.</strong> Si alguien no lo hace, el proceso se frena.</span></label>
+                <label class="option"><input type="checkbox" data-map="reports data_entry"><span><strong>Los reportes se arman manualmente.</strong> Cada cierre, control o resumen requiere buscar y consolidar datos.</span></label>
+                <label class="option"><input type="checkbox" data-map="reminders approvals"><span><strong>Se envían recordatorios repetidos.</strong> El equipo insiste varias veces para que algo avance.</span></label>
+                <label class="option"><input type="checkbox" data-map="crm_updates data_entry"><span><strong>Actualizar estados consume tiempo.</strong> Se completan planillas, tableros o CRM de forma manual.</span></label>
+                <label class="option"><input type="checkbox" data-map="customer_responses reminders"><span><strong>Se responde muchas veces lo mismo.</strong> Clientes, prospectos o equipos internos hacen preguntas repetidas.</span></label>
+              </div>
+            </div>
+
+            <div class="checklist-group">
+              <div class="group-title">Impacto visible</div>
+              <div class="option-list">
+                <label class="option"><input type="checkbox" data-map="data_entry crm_updates"><span><strong>Aparecen errores por copiar y pegar.</strong> La misma información queda distinta según dónde se mire.</span></label>
+                <label class="option"><input type="checkbox" data-map="lead_followup customer_responses"><span><strong>Se pierden oportunidades por falta de seguimiento.</strong> Hay leads, clientes o pedidos que quedan sin respuesta a tiempo.</span></label>
+                <label class="option"><input type="checkbox" data-map="approvals reminders"><span><strong>Las aprobaciones son lentas o poco claras.</strong> Nadie sabe exactamente quién debe actuar o cuándo.</span></label>
+                <label class="option"><input type="checkbox" data-map="reports approvals"><span><strong>Se toman decisiones con información tardía.</strong> Los datos llegan tarde o cuesta consolidarlos.</span></label>
+                <label class="option"><input type="checkbox" data-map="data_entry reports approvals"><span><strong>Una persona concentra demasiado control.</strong> Si no está, la operación pierde velocidad o visibilidad.</span></label>
+              </div>
+            </div>
+
+            <div class="checklist-group">
+              <div class="group-title">Áreas donde más se repite</div>
+              <div class="option-list">
+                <label class="option"><input type="checkbox" data-map="lead_followup customer_responses crm_updates"><span><strong>Ventas y seguimiento comercial.</strong> Leads, presupuestos, recordatorios, respuestas y actualización de estado.</span></label>
+                <label class="option"><input type="checkbox" data-map="data_entry approvals reports"><span><strong>Administración y operaciones.</strong> Carga de datos, controles, validaciones y pedidos internos.</span></label>
+                <label class="option"><input type="checkbox" data-map="customer_responses reminders"><span><strong>Atención al cliente.</strong> Consultas frecuentes, respuestas repetidas y seguimiento de solicitudes.</span></label>
+                <label class="option"><input type="checkbox" data-map="reports data_entry crm_updates"><span><strong>Reportes y gestión de información.</strong> Consolidación manual de datos, indicadores y tableros.</span></label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="score-box">
+            <div class="score-pill">Resultado en tiempo real</div>
+            <h3>Qué te va a mostrar esta guía</h3>
+            <p style="margin-top:10px; color:var(--muted); line-height:1.7;">
+              A medida que marques opciones, se van a destacar las tareas que más probablemente
+              conviene revisar primero en tu empresa.
+            </p>
+
+            <div class="score-meter">
+              <div class="meter-row"><span>Carga de datos</span><strong id="score-data-entry">0</strong></div>
+              <div class="bar"><div class="bar-fill" id="bar-data-entry"></div></div>
+
+              <div class="meter-row"><span>Seguimiento de leads</span><strong id="score-lead-followup">0</strong></div>
+              <div class="bar"><div class="bar-fill" id="bar-lead-followup"></div></div>
+
+              <div class="meter-row"><span>Reportes manuales</span><strong id="score-reports">0</strong></div>
+              <div class="bar"><div class="bar-fill" id="bar-reports"></div></div>
+
+              <div class="meter-row"><span>Recordatorios y avisos</span><strong id="score-reminders">0</strong></div>
+              <div class="bar"><div class="bar-fill" id="bar-reminders"></div></div>
+
+              <div class="meter-row"><span>Actualización de CRM / estados</span><strong id="score-crm-updates">0</strong></div>
+              <div class="bar"><div class="bar-fill" id="bar-crm-updates"></div></div>
+
+              <div class="meter-row"><span>Respuestas repetidas</span><strong id="score-customer-responses">0</strong></div>
+              <div class="bar"><div class="bar-fill" id="bar-customer-responses"></div></div>
+
+              <div class="meter-row"><span>Aprobaciones internas</span><strong id="score-approvals">0</strong></div>
+              <div class="bar"><div class="bar-fill" id="bar-approvals"></div></div>
+            </div>
+
+            <div class="cta-row">
+              <button class="btn btn-primary" id="analyzeButton" type="button">Ver resultado final</button>
+              <button class="btn btn-secondary" id="resetButton" type="button">Limpiar respuestas</button>
+            </div>
+            <div class="microcopy">Sugerencia: priorizá primero lo que más se repite y más frena el trabajo de otras personas.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resultado">
+      <div class="container">
+        <div class="result-panel">
+          <div class="result-header">
+            <div class="result-badge">Resultado del autodiagnóstico</div>
+            <h2>Tareas que podrían estar <span class="accent">necesitando automatización</span> en tu empresa</h2>
+            <p class="section-copy" style="margin-left:0;">
+              Este resultado no reemplaza un relevamiento detallado, pero sí te ayuda a identificar
+              por dónde mirar primero y qué tareas probablemente ya están pidiendo un rediseño.
+            </p>
+          </div>
+
+          <div id="resultContent" class="result-summary">
+            <div class="empty-state">
+              Marcá las opciones del autodiagnóstico y hacé clic en <strong>Ver resultado final</strong>.
+              La guía te va a devolver las tareas con más señales de repetición, desgaste operativo y oportunidad de automatización.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Cómo interpretar el <span class="accent">resultado</span></h2>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <strong>Si aparece una tarea arriba de todo</strong>
+            <p>Probablemente es un buen primer candidato para revisar. Suele combinar volumen, repetición y dependencia manual.</p>
+          </article>
+
+          <article class="summary-card">
+            <strong>Si aparecen varias empatadas</strong>
+            <p>Mirá cuál impacta más sobre otras áreas. La mejor primera mejora suele destrabar más de un problema a la vez.</p>
+          </article>
+
+          <article class="summary-card">
+            <strong>Si todavía hay dudas</strong>
+            <p>Preguntate cuál de esas tareas se hace más veces por semana, cuál genera más errores y cuál frena más decisiones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-block">
+        <div class="topbar-inner" style="justify-content:flex-start; width:auto; margin:0; gap:12px;">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-copy" style="text-align:left;">
+            <strong>Guia de Autodiagnostico</strong>
+            <span>Identificar tareas automatizables</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-block">
+        <h3>Secciones</h3>
+        <div class="footer-nav">
+          <a href="#como-usarla">Cómo usarla</a>
+          <a href="#checklist">Autodiagnóstico</a>
+          <a href="#resultado">Resultado</a>
+        </div>
+      </div>
+
+      <div class="footer-block">
+        <h3>Propósito</h3>
+        <p>Ayudar a una PyME a detectar qué tareas repetitivas podrían necesitar automatización.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const taskCatalog = {
+      "data_entry": {
+        label: "Carga manual de datos en planillas o sistemas",
+        howToDetect: [
+          "La misma información se escribe más de una vez.",
+          "Hay copiado y pegado entre correo, planilla, ERP o sistema.",
+          "Los errores aparecen por diferencias entre fuentes."
+        ],
+        examples: [
+          "Carga de pedidos, datos de clientes o registros administrativos.",
+          "Traspaso manual entre planillas y sistemas internos."
+        ]
+      },
+      "lead_followup": {
+        label: "Seguimiento manual de leads, presupuestos o pendientes comerciales",
+        howToDetect: [
+          "El seguimiento depende de recordar llamar, escribir o insistir.",
+          "Hay oportunidades sin respuesta a tiempo.",
+          "No hay alertas claras para próximos pasos."
+        ],
+        examples: [
+          "Seguimiento de consultas comerciales.",
+          "Recordatorio de presupuestos enviados y contactos pendientes."
+        ]
+      },
+      "reports": {
+        label: "Armado manual de reportes y consolidación de información",
+        howToDetect: [
+          "Cada reporte obliga a buscar datos en varias fuentes.",
+          "Los cierres o resúmenes se hacen fuera del flujo normal.",
+          "La información llega tarde para decidir."
+        ],
+        examples: [
+          "Reportes semanales o mensuales de ventas, operación o gestión.",
+          "Consolidación manual de indicadores."
+        ]
+      },
+      "reminders": {
+        label: "Envío repetitivo de recordatorios, avisos o seguimientos internos",
+        howToDetect: [
+          "Hay que insistir varias veces para que algo avance.",
+          "Se repiten recordatorios por correo o WhatsApp.",
+          "El proceso se frena si nadie empuja."
+        ],
+        examples: [
+          "Recordatorios de pago, entrega, aprobación o documentación.",
+          "Avisos internos para que una tarea pase al siguiente paso."
+        ]
+      },
+      "crm_updates": {
+        label: "Actualización manual de estados, CRM o tableros",
+        howToDetect: [
+          "Los estados se completan a mano al final del día o cuando alguien se acuerda.",
+          "La visibilidad del proceso depende de actualizar manualmente.",
+          "Hay diferencias entre lo que pasó y lo que figura en el sistema."
+        ],
+        examples: [
+          "Cambios de etapa comercial en CRM.",
+          "Actualización de estados de tareas, pedidos o casos."
+        ]
+      },
+      "customer_responses": {
+        label: "Respuestas repetidas a clientes, prospectos o equipos internos",
+        howToDetect: [
+          "Se responde muchas veces la misma consulta.",
+          "Hay mensajes frecuentes con información estándar.",
+          "Se pierde tiempo explicando siempre lo mismo."
+        ],
+        examples: [
+          "Consultas frecuentes de clientes.",
+          "Respuestas repetidas sobre estados, pasos o documentación."
+        ]
+      },
+      "approvals": {
+        label: "Circuitos de aprobación y validación interna poco ágiles",
+        howToDetect: [
+          "No está claro quién debe aprobar y cuándo.",
+          "Se depende de mensajes sueltos para destrabar pasos.",
+          "Las decisiones se retrasan por falta de flujo visible."
+        ],
+        examples: [
+          "Aprobaciones de compras, presupuestos, pedidos o documentos.",
+          "Validaciones operativas antes de continuar un proceso."
+        ]
+      }
+    };
+
+    const scoreIds = [
+      "data_entry",
+      "lead_followup",
+      "reports",
+      "reminders",
+      "crm_updates",
+      "customer_responses",
+      "approvals"
+    ];
+
+    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-map]'));
+    const analyzeButton = document.getElementById("analyzeButton");
+    const resetButton = document.getElementById("resetButton");
+    const resultContent = document.getElementById("resultContent");
+
+    function getScores() {
+      const scores = {
+        data_entry: 0,
+        lead_followup: 0,
+        reports: 0,
+        reminders: 0,
+        crm_updates: 0,
+        customer_responses: 0,
+        approvals: 0
+      };
+
+      checkboxes.forEach((checkbox) => {
+        if (!checkbox.checked) {
+          return;
+        }
+
+        checkbox.dataset.map.split(" ").forEach((task) => {
+          if (scores[task] !== undefined) {
+            scores[task] += 1;
+          }
+        });
+      });
+
+      return scores;
+    }
+
+    function updateMeters() {
+      const scores = getScores();
+      const maxScore = Math.max(1, ...Object.values(scores));
+
+      scoreIds.forEach((id) => {
+        const scoreEl = document.getElementById(`score-${id.replaceAll("_", "-")}`);
+        const barEl = document.getElementById(`bar-${id.replaceAll("_", "-")}`);
+        const value = scores[id];
+        scoreEl.textContent = value;
+        barEl.style.width = `${(value / maxScore) * 100}%`;
+      });
+    }
+
+    function buildRecommendation(taskId, score, maxScore) {
+      const task = taskCatalog[taskId];
+      const intensity = score >= maxScore ? "Alta prioridad" : score >= Math.max(2, maxScore - 1) ? "Prioridad media-alta" : "Oportunidad a revisar";
+
+      return `
+        <article class="result-card">
+          <h3>${task.label}</h3>
+          <p><strong>${intensity}:</strong> esta tarea aparece vinculada a varias de las señales que marcaste.</p>
+          <ul>
+            ${task.howToDetect.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+          <ul>
+            ${task.examples.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        </article>
+      `;
+    }
+
+    function renderResult() {
+      const scores = getScores();
+      const ranked = Object.entries(scores)
+        .filter(([, score]) => score > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+      if (ranked.length === 0) {
+        resultContent.innerHTML = `
+          <div class="empty-state">
+            Todavía no marcaste señales suficientes. Seleccioná las situaciones que hoy ves en tu empresa
+            y volvé a hacer clic en <strong>Ver resultado final</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      const topScore = ranked[0][1];
+      const topTasks = ranked.slice(0, 3);
+      const repeatedCount = checkboxes.filter((checkbox) => checkbox.checked).length;
+
+      resultContent.innerHTML = `
+        <div class="summary-grid">
+          <article class="summary-card">
+            <strong>Señales marcadas</strong>
+            <p>${repeatedCount} situaciones relevantes detectadas en tu operación.</p>
+          </article>
+          <article class="summary-card">
+            <strong>Mejor primer foco</strong>
+            <p>${taskCatalog[topTasks[0][0]].label}</p>
+          </article>
+          <article class="summary-card">
+            <strong>Lectura general</strong>
+            <p>Tu operación muestra señales concretas de tareas repetitivas con potencial de automatización.</p>
+          </article>
+        </div>
+        ${topTasks.map(([taskId, score]) => buildRecommendation(taskId, score, topScore)).join("")}
+      `;
+    }
+
+    function resetAll() {
+      checkboxes.forEach((checkbox) => {
+        checkbox.checked = false;
+      });
+      updateMeters();
+      resultContent.innerHTML = `
+        <div class="empty-state">
+          Marcá las opciones del autodiagnóstico y hacé clic en <strong>Ver resultado final</strong>.
+          La guía te va a devolver las tareas con más señales de repetición, desgaste operativo y oportunidad de automatización.
+        </div>
+      `;
+    }
+
+    checkboxes.forEach((checkbox) => {
+      checkbox.addEventListener("change", updateMeters);
+    });
+
+    analyzeButton.addEventListener("click", () => {
+      renderResult();
+      document.getElementById("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    resetButton.addEventListener("click", resetAll);
+
+    updateMeters();
+  </script>
+</body>
+</html>

@@ -52,7 +52,7 @@ def main() -> int:
     )
     write_if_missing(
         run_dir / "angles.md",
-        "# Angles\n\n- Capture 2-3 candidate angles here before drafting.\n",
+        "# Angles\n\n- Capture 2-3 candidate angles here before drafting.\n- Note whether each angle is best as a real story, strong opinion, framework, or soft-sell piece.\n- Prefer consequence-led angles over abstract process explanation.\n",
     )
     write_if_missing(
         run_dir / "drafts.md",
@@ -60,7 +60,7 @@ def main() -> int:
     )
     write_if_missing(
         run_dir / "review.md",
-        "# Review\n\n- Final chosen angle:\n- Visual concept:\n- Visual format: editorial plate / framework / checklist / diagram\n- Publish readiness:\n- Risks:\n- Avoid: synthetic people, futuristic UI, overloaded layout, generic AI look\n",
+        "# Review\n\n- Final chosen angle:\n- Story or lived-experience anchor:\n- Human consequence highlighted:\n- Visual concept:\n- Visual format: editorial plate / framework / checklist / diagram / simple carousel\n- CTA type: opinion / memory / experience / commercial\n- Publish readiness:\n- Risks:\n- Avoid: synthetic people, futuristic UI, overloaded layout, generic AI look, top-left author headers or signature strips\n",
     )
     publish_payload = {
         "profile": "",
