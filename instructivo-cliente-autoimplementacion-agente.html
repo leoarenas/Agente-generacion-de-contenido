@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia para clientes · Implementar el agente desde cero sin ayuda tecnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf9;
+    --ink: #1e2937;
+    --muted: #586574;
+    --line: #ddd3c4;
+    --brand: #0d9488;
+    --brand-dark: #0f5b56;
+    --accent: #c2410c;
+    --accent-soft: #fff1e8;
+    --ok: #25603d;
+    --ok-soft: #edf8f1;
+    --warn: #8a4b0f;
+    --warn-soft: #fff7e8;
+    --code-bg: #0f1724;
+    --code-fg: #ffffff;
+    --code-line: rgba(255, 255, 255, 0.08);
+    --code-accent: #7dd3fc;
+    --shadow: 0 18px 44px rgba(30, 41, 55, 0.08);
+    --font-body: "Manrope", system-ui, sans-serif;
+    --font-heading: "Source Serif 4", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background:
+      radial-gradient(circle at top left, rgba(13, 148, 136, 0.10), transparent 24%),
+      radial-gradient(circle at bottom right, rgba(194, 65, 12, 0.08), transparent 22%),
+      var(--bg);
+    line-height: 1.72;
+  }
+
+  .hero {
+    background:
+      linear-gradient(135deg, rgba(15, 91, 86, 0.97), rgba(13, 148, 136, 0.92)),
+      #0d9488;
+    color: #fff;
+    padding: 64px 24px 58px;
+    border-bottom: 6px solid #0a3c39;
+  }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    margin: 0 0 14px;
+    line-height: 1.14;
+  }
+
+  h1 {
+    font-size: clamp(34px, 5vw, 62px);
+    max-width: 980px;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 920px;
+    margin: 0;
+    font-size: clamp(18px, 2vw, 22px);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .hero-card {
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-card strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 253, 249, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toc-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toc-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .toc a {
+    text-decoration: none;
+    color: var(--brand-dark);
+    background: #e8f5f4;
+    border: 1px solid #c9e6e2;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 34px 24px 72px;
+  }
+
+  section {
+    scroll-margin-top: 96px;
+    margin: 28px 0;
+  }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    padding: 30px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .num {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #fff;
+    background: var(--brand);
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.24);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .num.accent {
+    background: var(--accent);
+    box-shadow: 0 10px 24px rgba(194, 65, 12, 0.24);
+  }
+
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px 22px; padding: 0; }
+  li { margin-bottom: 8px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+  }
+
+  .card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .callout {
+    margin: 16px 0;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid transparent;
+  }
+
+  .callout.ok {
+    background: var(--ok-soft);
+    border-color: #cfe8d8;
+  }
+
+  .callout.warn {
+    background: var(--warn-soft);
+    border-color: #ebd2a8;
+  }
+
+  .callout.accent {
+    background: var(--accent-soft);
+    border-color: #f3ccb9;
+  }
+
+  .step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px;
+    margin: 16px 0;
+  }
+
+  .step-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--brand-dark);
+  }
+
+  .step small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+
+  code {
+    background: #edf6ff;
+    color: #0f3553;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 0.94em;
+    font-weight: 600;
+  }
+
+  pre {
+    margin: 14px 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)),
+      var(--code-bg);
+    color: var(--code-fg);
+    font-size: 14px;
+    line-height: 1.65;
+    border: 1px solid rgba(125, 211, 252, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  pre code {
+    background: transparent;
+    color: var(--code-fg);
+    padding: 0;
+    border-radius: 0;
+    font-weight: 500;
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    font-weight: 800;
+    border: 1px solid rgba(13, 148, 136, 0.18);
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.18);
+  }
+
+  .link-btn.secondary {
+    background: linear-gradient(135deg, #ffffff, #f3f8fb);
+    color: #14425d;
+    border: 1px solid #cfe0ea;
+    box-shadow: 0 10px 24px rgba(20, 66, 93, 0.08);
+  }
+
+  .link-btn span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.86;
+  }
+
+  .link-btn strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .copy-box {
+    border: 1px dashed #bad7d4;
+    background: #f4fbfb;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+
+  .copy-box strong {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .shot {
+    margin: 16px 0;
+    border: 1px solid #d3e2ea;
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 16px 32px rgba(27, 36, 48, 0.08);
+  }
+
+  .shot-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, #f6fbfd, #eef6fa);
+    border-bottom: 1px solid #dbe7ee;
+  }
+
+  .shot-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #ffb347;
+  }
+
+  .shot-dot:nth-child(2) {
+    background: #ff6b6b;
+  }
+
+  .shot-dot:nth-child(3) {
+    background: #5cd48c;
+  }
+
+  .shot-label {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #587083;
+  }
+
+  .shot-body {
+    min-height: 220px;
+    padding: 24px;
+    background:
+      radial-gradient(circle at top left, rgba(13, 148, 136, 0.10), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(194, 65, 12, 0.08), transparent 26%),
+      linear-gradient(180deg, #fbfdff, #f3f8fb);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .shot-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    box-shadow: 0 12px 28px rgba(13, 148, 136, 0.2);
+    margin-bottom: 18px;
+  }
+
+  .shot-body strong {
+    display: block;
+    font-size: 20px;
+    color: #173448;
+    margin-bottom: 8px;
+  }
+
+  .shot-body p {
+    max-width: 620px;
+    margin: 0;
+    color: #587083;
+    font-weight: 600;
+  }
+
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin: 14px 0;
+  }
+
+  .faq-item h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .simple-list li::marker { color: var(--brand); }
+  .warn-list li::marker { color: var(--accent); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    background: #edf6f5;
+    font-size: 14px;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .footer-note {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .hero { padding-top: 46px; }
+    .panel { padding: 22px; }
+    .section-head { align-items: flex-start; }
+    .num { width: 46px; height: 46px; flex-basis: 46px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Guia para clientes</div>
+      <h1>Como implementar este agente desde cero sin ayuda tecnica y sin intervencion externa</h1>
+      <p class="lead">
+        Este instructivo esta pensado para una persona no tecnica. La idea es que el cliente pueda
+        dejar funcionando el mismo esquema de trabajo que ya se implemento en este proyecto, pero por su cuenta,
+        siguiendo pasos simples y copiando textos ya preparados.
+      </p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <strong>No hace falta programar</strong>
+          Solo hay que abrir carpetas, copiar textos y ejecutar 2 comandos.
+        </div>
+        <div class="hero-card">
+          <strong>Metodo guiado</strong>
+          Cada paso indica exactamente que abrir, que completar y que escribir.
+        </div>
+        <div class="hero-card">
+          <strong>Resultado esperado</strong>
+          El cliente queda con su propio agente listo para generar contenido y dejar publicaciones preparadas.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-inner">
+      <span class="toc-label">Indice</span>
+      <a href="#antes">Antes de empezar</a>
+      <a href="#instalacion">Instalacion inicial</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#brief">Completar datos del negocio</a>
+      <a href="#primera-corrida">Primera corrida</a>
+      <a href="#uso-codex">Que escribir en Codex</a>
+      <a href="#publicacion">Publicacion</a>
+      <a href="#automatizacion">Automatizacion</a>
+      <a href="#errores">Errores comunes</a>
+      <a href="#checklist">Checklist final</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section id="antes" class="panel">
+      <div class="section-head">
+        <div class="num">01</div>
+        <div>
+          <h2>Antes de empezar</h2>
+          <p>Estas son las unicas cosas que el cliente necesita tener listas.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Obligatorio</h3>
+          <ul class="simple-list">
+            <li>Una computadora con Windows.</li>
+            <li>Acceso al proyecto o carpeta base del agente.</li>
+            <li>Codex instalado y funcionando en la maquina.</li>
+            <li>Python instalado.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Opcional</h3>
+          <ul class="simple-list">
+            <li>Credenciales de publicacion si quiere publicar automaticamente.</li>
+            <li>Logo, colores o assets de marca si quiere piezas mas alineadas.</li>
+            <li>Un documento con informacion de su negocio.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>Traduccion simple:</strong> si el cliente puede abrir una carpeta, editar un archivo de texto y copiar un comando,
+        ya puede implementar este agente.
+      </div>
+
+      <div class="callout warn">
+        <strong>Si no tiene Python o Codex instalados:</strong> conviene resolver eso primero.
+        Este instructivo asume que ambos ya abren correctamente en la computadora.
+      </div>
+    </section>
+
+    <section id="instalacion" class="panel">
+      <div class="section-head">
+        <div class="num accent">02</div>
+        <div>
+          <h2>Instalacion inicial del agente</h2>
+          <p>En esta parte el cliente deja preparada su propia copia de trabajo.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 1. Crear una copia del proyecto</div>
+        <small>Objetivo: tener una carpeta propia para trabajar sin tocar la original.</small>
+        <ol>
+          <li>Crear una carpeta nueva con el nombre del negocio o cliente.</li>
+          <li>Copiar dentro de esa carpeta todo el contenido del proyecto base.</li>
+          <li>Verificar que adentro existan por lo menos estas carpetas: <code>skills</code> y <code>content-engine-runtime</code> o, si aun no existe, al menos <code>skills/content-engine</code>.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 2. Abrir esa carpeta en Codex</div>
+        <small>Objetivo: trabajar siempre dentro de la carpeta correcta.</small>
+        <ol>
+          <li>Abrir Codex.</li>
+          <li>Elegir la opcion para abrir carpeta o workspace.</li>
+          <li>Seleccionar la carpeta que se creo en el paso anterior.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 3. Crear la estructura de trabajo del agente</div>
+        <small>Objetivo: generar automaticamente las carpetas y archivos base.</small>
+        <p>En la terminal de esa carpeta, ejecutar este comando:</p>
+        <pre><code>python skills/content-engine/scripts/bootstrap_content_engine.py --workspace .</code></pre>
+        <p>Si sale bien, se crean estas carpetas principales:</p>
+        <ul class="simple-list">
+          <li><code>content-engine-runtime/briefs</code></li>
+          <li><code>content-engine-runtime/config</code></li>
+          <li><code>content-engine-runtime/runs</code></li>
+          <li><code>content-engine-runtime/publish</code></li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 4. Confirmar que quedaron los archivos base</div>
+        <small>Objetivo: verificar que el agente se preparo correctamente.</small>
+        <p>Revisar que existan estos archivos:</p>
+        <ul class="simple-list">
+          <li><code>content-engine-runtime/briefs/brand-brief.yaml</code></li>
+          <li><code>content-engine-runtime/config/.env.example</code></li>
+          <li><code>content-engine-runtime/publish/publish-request.json</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="herramientas" class="panel">
+      <div class="section-head">
+        <div class="num accent">03</div>
+        <div>
+          <h2>Herramientas que usa este agente y como configurar cada una</h2>
+          <p>Esta seccion le permite al cliente entender que servicio se usa en cada parte del proceso y que dato necesita cargar.</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Funcion</th>
+            <th>Herramienta</th>
+            <th>Para que se usa</th>
+            <th>Configuracion principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Generacion de imagenes</td>
+            <td>Codex o Fal</td>
+            <td>Crear la imagen final de la publicacion o dejar listo el prompt visual.</td>
+            <td><code>FAL_KEY</code> si va a usar Fal. Si usa imagenes nativas en Codex, no hace falta esa clave.</td>
+          </tr>
+          <tr>
+            <td>Transcripcion</td>
+            <td>Groq</td>
+            <td>Pasar audio o video a texto para que luego el agente pueda resumir y redactar.</td>
+            <td><code>GROQ_API_KEY</code></td>
+          </tr>
+          <tr>
+            <td>Publicacion automatica</td>
+            <td>Upload-Post</td>
+            <td>Publicar automaticamente en LinkedIn o Instagram.</td>
+            <td><code>UPLOAD_POST_API_KEY</code> y perfiles de destino.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout ok">
+        <strong>Importante:</strong> todas estas configuraciones se cargan en el archivo
+        <code>content-engine-runtime/config/.env</code>. Ese archivo es privado y no deberia compartirse.
+      </div>
+
+      <div class="step">
+        <div class="step-title">Herramienta 1. Imagenes con Codex o Fal</div>
+        <p>El agente puede trabajar de dos formas distintas para la parte visual.</p>
+        <ol>
+          <li><strong>Opcion simple:</strong> usar generacion nativa dentro de Codex. En este caso no hace falta cargar una clave especial para imagenes.</li>
+          <li><strong>Opcion externa:</strong> usar Fal. En este caso si hace falta una clave.</li>
+        </ol>
+        <p>Si el cliente va a usar Fal, debe hacer esto:</p>
+        <ol>
+          <li>Crear su cuenta en el servicio Fal.</li>
+          <li>Obtener su API key desde el panel del servicio.</li>
+          <li>Abrir el archivo <code>content-engine-runtime/config/.env</code>.</li>
+          <li>Completar esta linea:</li>
+        </ol>
+        <p>Link directo para sacar la API key:</p>
+        <div class="link-row">
+          <a class="link-btn" href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span>Abrir panel oficial</span>
+              <strong>Fal · API Keys</strong>
+            </div>
+          </a>
+        </div>
+        <pre><code>FAL_KEY=pegar_aqui_la_api_key_real</code></pre>
+        <p>Si no va a usar Fal, puede dejar esa linea vacia.</p>
+        <div class="shot">
+          <div class="shot-top">
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-label">Captura sugerida</div>
+          </div>
+          <div class="shot-body">
+            <div class="shot-icon">01</div>
+            <strong>Pantalla de API Keys de Fal</strong>
+            <p>Reemplazar esta caja por una captura donde se vea el panel de Fal, la seccion de claves y el boton para crear una nueva key.</p>
+          </div>
+        </div>
+        <div class="copy-box">
+          <strong>Texto listo para pedir imagenes en Codex</strong>
+          <pre><code>Usa el skill content-engine. Genera la imagen de esta corrida usando el concepto visual del review, respetando el brief de marca y guardala dentro de la carpeta assets de la corrida.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Herramienta 2. Transcripcion de audios o videos con Groq</div>
+        <p>Esta herramienta solo hace falta cuando la fuente del contenido es un audio o un video.</p>
+        <ol>
+          <li>Crear una cuenta en Groq.</li>
+          <li>Generar una API key.</li>
+          <li>Abrir <code>content-engine-runtime/config/.env</code>.</li>
+          <li>Completar esta linea:</li>
+        </ol>
+        <p>Link directo para crear o administrar la API key:</p>
+        <div class="link-row">
+          <a class="link-btn" href="https://console.groq.com/keys/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span>Abrir panel oficial</span>
+              <strong>Groq · API Keys</strong>
+            </div>
+          </a>
+          <a class="link-btn secondary" href="https://console.groq.com/docs/speech-to-text" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span>Ver documentacion</span>
+              <strong>Groq · Speech to Text</strong>
+            </div>
+          </a>
+        </div>
+        <pre><code>GROQ_API_KEY=pegar_aqui_la_api_key_real</code></pre>
+        <div class="shot">
+          <div class="shot-top">
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-label">Captura sugerida</div>
+          </div>
+          <div class="shot-body">
+            <div class="shot-icon">02</div>
+            <strong>Pantalla de claves de Groq</strong>
+            <p>Reemplazar esta caja por una captura donde se vea el menu de Groq, la seccion API Keys y el boton para crear la clave.</p>
+          </div>
+        </div>
+        <p>Despues, el cliente puede pedirle a Codex que use esa fuente para transcribir.</p>
+        <div class="copy-box">
+          <strong>Texto listo para transcribir</strong>
+          <pre><code>Usa el skill content-engine. Toma el audio o video de esta corrida, transcribilo primero, dejame la transcripcion en un archivo de trabajo y despues resumilo para usarlo como base de contenido.</code></pre>
+        </div>
+        <div class="callout warn">
+          <strong>Si la fuente es solo texto, PDF o idea escrita:</strong> este paso no hace falta.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Herramienta 3. Publicacion automatica con Upload-Post</div>
+        <p>Esta herramienta sirve para publicar automaticamente una vez que el contenido ya esta revisado.</p>
+        <ol>
+          <li>Crear una cuenta en Upload-Post.</li>
+          <li>Conectar las redes sociales que va a usar.</li>
+          <li>Ubicar el identificador o perfil correcto para cada red.</li>
+          <li>Abrir <code>content-engine-runtime/config/.env</code>.</li>
+          <li>Completar los datos reales.</li>
+        </ol>
+        <p>Links utiles para esta configuracion:</p>
+        <div class="link-row">
+          <a class="link-btn" href="https://app.upload-post.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span>Abrir dashboard</span>
+              <strong>Upload-Post · Panel</strong>
+            </div>
+          </a>
+          <a class="link-btn secondary" href="https://docs.upload-post.com/guides/authentication" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span>Ver documentacion</span>
+              <strong>Upload-Post · API Keys</strong>
+            </div>
+          </a>
+        </div>
+        <pre><code>UPLOAD_POST_API_KEY=pegar_aqui_la_api_key_real
+UPLOAD_POST_PROFILE=perfil_general_si_corresponde
+UPLOAD_POST_INSTAGRAM_PROFILE=perfil_instagram_si_corresponde
+UPLOAD_POST_LINKEDIN_PROFILE=perfil_linkedin_si_corresponde
+UPLOAD_POST_LINKEDIN_PAGE_ID=id_de_pagina_si_publica_en_pagina_de_empresa</code></pre>
+        <div class="shot">
+          <div class="shot-top">
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-label">Captura sugerida</div>
+          </div>
+          <div class="shot-body">
+            <div class="shot-icon">03</div>
+            <strong>Panel de Upload-Post</strong>
+            <p>Reemplazar esta caja por una captura donde se vea el dashboard, la zona de API Keys y los perfiles sociales conectados.</p>
+          </div>
+        </div>
+        <p>Regla simple para entender estos campos:</p>
+        <ul class="simple-list">
+          <li><code>UPLOAD_POST_API_KEY</code>: la clave de acceso al servicio.</li>
+          <li><code>UPLOAD_POST_PROFILE</code>: perfil por defecto.</li>
+          <li><code>UPLOAD_POST_INSTAGRAM_PROFILE</code>: usar solo si Instagram tiene un perfil distinto.</li>
+          <li><code>UPLOAD_POST_LINKEDIN_PROFILE</code>: usar solo si LinkedIn tiene un perfil distinto.</li>
+          <li><code>UPLOAD_POST_LINKEDIN_PAGE_ID</code>: usar solo si publica en una pagina de empresa y no en un perfil personal.</li>
+        </ul>
+        <div class="copy-box">
+          <strong>Texto listo para revisar antes de publicar</strong>
+          <pre><code>Usa el skill content-engine. Antes de publicar, revisa review.md y publish-payload.json, confirmame a que perfil va a salir, que imagen usara y si hay algun riesgo pendiente.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="brief" class="panel">
+      <div class="section-head">
+        <div class="num">04</div>
+        <div>
+          <h2>Completar los datos del negocio</h2>
+          <p>Esta es la parte mas importante. Si el brief esta bien hecho, el agente trabaja mucho mejor.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 5. Abrir el archivo del brief</div>
+        <p>Abrir este archivo:</p>
+        <pre><code>content-engine-runtime/briefs/brand-brief.yaml</code></pre>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 6. Completar el brief con los datos del negocio</div>
+        <p>El cliente debe reemplazar los espacios vacios por su propia informacion.</p>
+        <div class="copy-box">
+          <strong>Que tipo de informacion hay que completar</strong>
+          <ul class="simple-list">
+            <li>Nombre de la marca o empresa.</li>
+            <li>Que vende o que servicio presta.</li>
+            <li>A quien le habla.</li>
+            <li>Que problemas resuelve.</li>
+            <li>Que tono quiere usar.</li>
+            <li>Que temas quiere tocar y cuales no.</li>
+            <li>Que llamado a la accion quiere usar.</li>
+          </ul>
+        </div>
+        <p>Ejemplo de campos que va a ver dentro del archivo:</p>
+        <pre><code>brand_name: ""
+owner_name: ""
+one_line_positioning: ""
+audience:
+  primary: ""
+problems_we_solve:
+  - ""
+voice:
+  adjectives:
+    - ""
+topics:
+  core:
+    - ""
+cta:
+  primary: ""</code></pre>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 7. Configurar credenciales solo si quiere publicacion automatica</div>
+        <p>Si solo quiere generar contenido, puede saltear este paso por ahora. Si tambien quiere imagenes externas, transcripcion o publicacion automatica, tiene que completar el archivo <code>.env</code>.</p>
+        <ol>
+          <li>Abrir <code>content-engine-runtime/config/.env.example</code>.</li>
+          <li>Crear una copia con nombre <code>.env</code> en la misma carpeta.</li>
+          <li>Completar las claves reales dentro de <code>.env</code>.</li>
+        </ol>
+        <p>Campos que puede llegar a necesitar:</p>
+        <pre><code>FAL_KEY=
+GROQ_API_KEY=
+UPLOAD_POST_API_KEY=
+UPLOAD_POST_PROFILE=
+UPLOAD_POST_INSTAGRAM_PROFILE=
+UPLOAD_POST_LINKEDIN_PROFILE=
+UPLOAD_POST_LINKEDIN_PAGE_ID=</code></pre>
+      </div>
+    </section>
+
+    <section id="primera-corrida" class="panel">
+      <div class="section-head">
+        <div class="num accent">05</div>
+        <div>
+          <h2>Crear la primera corrida del agente</h2>
+          <p>Una corrida es un trabajo puntual: un post, una campaña o una pieza concreta.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 8. Crear la carpeta de la primera pieza</div>
+        <p>En la terminal, ejecutar este comando:</p>
+        <pre><code>python skills/content-engine/scripts/new_run.py --workspace . --slug "primer-contenido"</code></pre>
+        <p>Esto crea una carpeta nueva dentro de <code>content-engine-runtime/runs</code>.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 9. Completar la fuente de contenido</div>
+        <p>Abrir el archivo <code>source.md</code> de la nueva corrida y pegar ahi la idea, texto, enlace o resumen base.</p>
+        <div class="copy-box">
+          <strong>Ejemplo simple de fuente</strong>
+          <p>Queremos crear un post sobre como una empresa puede reducir consumo electrico en oficinas sin hacer grandes inversiones iniciales.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 10. Revisar los archivos que se generaron</div>
+        <p>Dentro de la carpeta de la corrida deberian existir estos archivos:</p>
+        <ul class="simple-list">
+          <li><code>source.md</code></li>
+          <li><code>angles.md</code></li>
+          <li><code>drafts.md</code></li>
+          <li><code>review.md</code></li>
+          <li><code>publish-payload.json</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="uso-codex" class="panel">
+      <div class="section-head">
+        <div class="num">06</div>
+        <div>
+          <h2>Que tiene que escribir el cliente en Codex</h2>
+          <p>Esta es la parte clave para que no dependa de nadie. Aca tiene prompts listos para copiar y pegar.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 11. Pedirle a Codex que revise el brief</div>
+        <div class="copy-box">
+          <strong>Texto listo para copiar</strong>
+          <pre><code>Usa el skill content-engine. Revisa el archivo content-engine-runtime/briefs/brand-brief.yaml y ayudame a completarlo con un lenguaje simple. Si falta informacion, decime exactamente que dato me falta.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 12. Pedirle a Codex que genere los angulos</div>
+        <div class="copy-box">
+          <strong>Texto listo para copiar</strong>
+          <pre><code>Usa el skill content-engine. Toma la informacion de content-engine-runtime/runs/[NOMBRE-DE-LA-CARPETA]/source.md y proponeme 3 angulos. Guardalos en angles.md con foco en utilidad, claridad y tono profesional.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 13. Pedirle a Codex que redacte el contenido</div>
+        <div class="copy-box">
+          <strong>Texto listo para copiar</strong>
+          <pre><code>Usa el skill content-engine. Con el angulo elegido de angles.md, redacta las piezas para LinkedIn, Instagram y X. Guardalas en drafts.md y manten el tono del brief de marca.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 14. Pedirle a Codex que deje lista la revision final</div>
+        <div class="copy-box">
+          <strong>Texto listo para copiar</strong>
+          <pre><code>Usa el skill content-engine. Revisa drafts.md y deja preparado review.md con: angulo final, concepto visual, estado de publicacion y riesgos pendientes.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 15. Pedirle a Codex que prepare el payload de publicacion</div>
+        <div class="copy-box">
+          <strong>Texto listo para copiar</strong>
+          <pre><code>Usa el skill content-engine. Completa publish-payload.json con el caption final, canales, CTA y notas de publicacion, sin publicar todavia.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 16. Pedirle a Codex una transcripcion si la fuente es audio o video</div>
+        <div class="copy-box">
+          <strong>Texto listo para copiar</strong>
+          <pre><code>Usa el skill content-engine. La fuente de esta corrida es un audio o video. Transcribilo primero, resumilo y dejalo listo para que luego generes angulos y drafts.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 17. Pedirle a Codex la imagen final</div>
+        <div class="copy-box">
+          <strong>Texto listo para copiar</strong>
+          <pre><code>Usa el skill content-engine. Genera la imagen final de esta corrida respetando el brief de marca, guardala en assets y actualiza publish-payload.json con la ruta de la imagen.</code></pre>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>Consejo simple:</strong> si el cliente no sabe cual es el nombre de la carpeta de corrida,
+        puede pedirle a Codex: <code>decime cual es la ultima carpeta creada dentro de content-engine-runtime/runs</code>.
+      </div>
+    </section>
+
+    <section id="publicacion" class="panel">
+      <div class="section-head">
+        <div class="num accent">07</div>
+        <div>
+          <h2>Como dejar lista la publicacion</h2>
+          <p>Esta parte puede ser manual o automatica, segun las credenciales que tenga el cliente.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Opcion mas simple</h3>
+          <p>Generar el contenido, revisar el caption y publicar manualmente desde la red social.</p>
+          <ul class="simple-list">
+            <li>Menor riesgo.</li>
+            <li>Ideal para primeras pruebas.</li>
+            <li>No depende de API keys.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Opcion automatica</h3>
+          <p>Usar el script de publicacion si las credenciales ya fueron configuradas correctamente.</p>
+          <ul class="warn-list">
+            <li>Conviene hacerlo solo despues de validar el flujo manual.</li>
+            <li>Hay que revisar muy bien el perfil de destino.</li>
+            <li>Una mala configuracion puede publicar en la cuenta equivocada.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 18. Publicar manualmente</div>
+        <p>El cliente puede abrir <code>drafts.md</code> o <code>publish-payload.json</code>, copiar el texto final y publicarlo manualmente en la red social elegida.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 19. Publicar automaticamente si ya esta configurado</div>
+        <p>Si ya tiene sus claves y perfiles bien configurados, puede ejecutar el script correspondiente.</p>
+        <pre><code>python skills/content-engine/scripts/publish_upload_post.py --workspace . --run NOMBRE-DE-LA-CORRIDA --platform linkedin</code></pre>
+        <p>Cambiar <code>linkedin</code> por <code>instagram</code> si corresponde.</p>
+      </div>
+    </section>
+
+    <section id="automatizacion" class="panel">
+      <div class="section-head">
+        <div class="num accent">08</div>
+        <div>
+          <h2>Como automatizarlo desde Codex</h2>
+          <p>Esta parte sirve para que Codex ejecute tareas recurrentes sin que el cliente tenga que acordarse cada vez.</p>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>Importante:</strong> segun la guia oficial de OpenAI sobre automatizaciones en Codex, las automatizaciones pueden ejecutar tareas en horarios programados y, si Codex corre localmente, funcionan mejor cuando la computadora esta despierta y Codex sigue abierto.
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 20. Activar la configuracion recomendada de Codex</div>
+        <ol>
+          <li>Abrir el menu de configuracion de Codex desde la esquina inferior izquierda.</li>
+          <li>Entrar en <code>General</code>.</li>
+          <li>Activar <code>Prevent sleep while running</code>.</li>
+        </ol>
+        <div class="shot">
+          <div class="shot-top">
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-dot"></div>
+            <div class="shot-label">Captura sugerida</div>
+          </div>
+          <div class="shot-body">
+            <div class="shot-icon">04</div>
+            <strong>Settings de Codex</strong>
+            <p>Reemplazar esta caja por una captura donde se vea Settings, el menu General y la opcion Prevent sleep while running activada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 21. Elegir que se quiere automatizar</div>
+        <p>Las automatizaciones mas utiles para este agente suelen ser:</p>
+        <ul class="simple-list">
+          <li>Crear una corrida nueva todos los lunes.</li>
+          <li>Revisar una carpeta con nuevas fuentes de contenido todos los dias.</li>
+          <li>Preparar un borrador semanal para LinkedIn.</li>
+          <li>Generar un resumen y dejar lista la publicacion para revision.</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 22. Pedirle a Codex la automatizacion en lenguaje simple</div>
+        <p>El cliente no necesita programar reglas tecnicas. Puede pedirlo en lenguaje natural.</p>
+        <div class="copy-box">
+          <strong>Ejemplo 1. Automatizacion semanal</strong>
+          <pre><code>Cada lunes a las 9 de la mañana, retoma esta conversacion, crea una nueva corrida dentro de content-engine-runtime/runs, revisa las fuentes disponibles y dejame listos 3 angulos de contenido para LinkedIn.</code></pre>
+        </div>
+        <div class="copy-box">
+          <strong>Ejemplo 2. Automatizacion de preparacion completa</strong>
+          <pre><code>Todos los viernes a las 16:00, revisa la ultima corrida del proyecto, completame review.md, actualiza publish-payload.json y dejame un resumen corto con el estado final.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 23. Revisar el alcance antes de guardarla</div>
+        <p>Antes de confirmar la automatizacion, revisar estos puntos:</p>
+        <ul class="warn-list">
+          <li>Que la tarea sea especifica.</li>
+          <li>Que la carpeta del proyecto correcta este abierta.</li>
+          <li>Que no publique automaticamente si el cliente todavia no lo valido.</li>
+          <li>Que la frecuencia no sea demasiado alta.</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 24. Automatizacion recomendada para empezar</div>
+        <p>La mejor primera automatizacion no suele ser publicar. Conviene empezar con una automatizacion de borrador y revision.</p>
+        <div class="copy-box">
+          <strong>Prompt recomendado</strong>
+          <pre><code>Cada martes a las 10:00, retoma esta conversacion, crea una corrida nueva si no existe una reciente, toma la fuente principal disponible, proponeme 3 angulos, redacta un borrador para LinkedIn y dejalo listo en drafts.md sin publicar.</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">Paso 25. Automatizacion de publicacion solo cuando el flujo ya este probado</div>
+        <p>Si el cliente realmente quiere automatizar la publicacion, conviene hacerlo solo despues de varias pruebas manuales exitosas.</p>
+        <div class="copy-box">
+          <strong>Prompt con publicacion condicionada</strong>
+          <pre><code>Cada jueves a las 17:00, revisa la ultima corrida aprobada de este proyecto. Si publish-payload.json esta completo, la imagen existe y review.md no tiene riesgos pendientes, prepara todo para publicar en LinkedIn y pedime confirmacion final antes de ejecutar la publicacion.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="errores" class="panel">
+      <div class="section-head">
+        <div class="num">09</div>
+        <div>
+          <h2>Errores comunes y como resolverlos</h2>
+          <p>Esta seccion ayuda a que el cliente se destrabe solo cuando algo no funciona a la primera.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3>Error 1. El comando de bootstrap no funciona</h3>
+        <p><strong>Que suele pasar:</strong> Python no esta instalado, no esta en el PATH o la carpeta abierta en Codex no es la correcta.</p>
+        <p><strong>Como resolverlo:</strong> verificar que el proyecto abierto sea el correcto y probar en terminal si <code>python --version</code> responde. Si no responde, instalar o corregir Python antes de seguir.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Error 2. No aparece la carpeta de la corrida</h3>
+        <p><strong>Que suele pasar:</strong> el comando <code>new_run.py</code> no se ejecuto dentro del proyecto correcto.</p>
+        <p><strong>Como resolverlo:</strong> abrir la carpeta del proyecto en Codex y volver a ejecutar el comando desde ahi.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Error 3. La transcripcion sale mal o vacia</h3>
+        <p><strong>Que suele pasar:</strong> el audio es demasiado pesado, tiene mucho ruido o falta <code>GROQ_API_KEY</code>.</p>
+        <p><strong>Como resolverlo:</strong> revisar que la clave este cargada, usar un audio mas limpio y, si el archivo es grande, convertirlo a un formato mas liviano o dividirlo.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Error 4. La imagen no se genera</h3>
+        <p><strong>Que suele pasar:</strong> no hay clave de Fal cuando se intenta usar Fal, falta definir el concepto visual o el prompt no es claro.</p>
+        <p><strong>Como resolverlo:</strong> revisar <code>FAL_KEY</code>, pedirle a Codex que primero redacte el concepto visual en una sola linea y volver a intentar.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Error 5. La publicacion automatica falla</h3>
+        <p><strong>Que suele pasar:</strong> falta <code>UPLOAD_POST_API_KEY</code>, el perfil no coincide o la imagen no existe en la ruta indicada por <code>publish-payload.json</code>.</p>
+        <p><strong>Como resolverlo:</strong> verificar la clave, revisar que el perfil correcto este cargado y confirmar que el archivo de imagen realmente exista donde dice <code>image_path</code>.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Error 6. Codex no ejecuta la automatizacion cuando corresponde</h3>
+        <p><strong>Que suele pasar:</strong> la computadora estaba dormida o Codex no seguia en ejecucion.</p>
+        <p><strong>Como resolverlo:</strong> activar <code>Prevent sleep while running</code> y dejar Codex abierto cuando se espere una automatizacion local.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Error 7. Codex redacta algo que no respeta la marca</h3>
+        <p><strong>Que suele pasar:</strong> el brief de marca esta incompleto o demasiado generico.</p>
+        <p><strong>Como resolverlo:</strong> volver a mejorar <code>brand-brief.yaml</code>, especialmente tono, audiencia, temas permitidos y temas prohibidos.</p>
+      </div>
+    </section>
+
+    <section id="checklist" class="panel">
+      <div class="section-head">
+        <div class="num accent">10</div>
+        <div>
+          <h2>Checklist final para saber si quedo bien implementado</h2>
+          <p>Si todo esto se cumple, el cliente ya puede trabajar solo.</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>Que deberia pasar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>La carpeta abre en Codex</td>
+            <td>El cliente puede trabajar dentro del proyecto correcto.</td>
+          </tr>
+          <tr>
+            <td>El bootstrap funciono</td>
+            <td>Existen <code>briefs</code>, <code>config</code>, <code>runs</code> y <code>publish</code>.</td>
+          </tr>
+          <tr>
+            <td>El brief esta completo</td>
+            <td>El archivo <code>brand-brief.yaml</code> tiene datos reales del negocio.</td>
+          </tr>
+          <tr>
+            <td>Las herramientas estan configuradas</td>
+            <td>El archivo <code>.env</code> tiene las claves necesarias para Fal, Groq o Upload-Post segun lo que vaya a usar.</td>
+          </tr>
+          <tr>
+            <td>Se creo una corrida</td>
+            <td>Existe una carpeta nueva dentro de <code>content-engine-runtime/runs</code>.</td>
+          </tr>
+          <tr>
+            <td>Codex ya redacto</td>
+            <td>El archivo <code>drafts.md</code> tiene contenido usable.</td>
+          </tr>
+          <tr>
+            <td>La revision esta lista</td>
+            <td><code>review.md</code> muestra el resumen final y los riesgos.</td>
+          </tr>
+          <tr>
+            <td>La publicacion esta lista</td>
+            <td><code>publish-payload.json</code> ya tiene caption, canales y CTA.</td>
+          </tr>
+          <tr>
+            <td>La automatizacion esta activa</td>
+            <td>Codex ya tiene al menos una tarea recurrente de borrador o revision y la computadora queda preparada para ejecutarla.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout accent">
+        <strong>Resumen final:</strong> una vez completados estos pasos, el cliente no necesita volver a implementar el sistema.
+        Solo tiene que crear nuevas corridas y repetir el flujo para cada nuevo contenido.
+      </div>
+
+      <p class="footer-note">
+        Esta guia fue preparada sobre la estructura real del proyecto actual: <code>skills/content-engine</code>,
+        <code>content-engine-runtime</code> y sus scripts de bootstrap, corridas y publicacion.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

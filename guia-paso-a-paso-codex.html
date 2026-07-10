@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía paso a paso · Crea tu sistema agéntico para redes sociales · Adaptado a Codex</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #3FB8C9;
+  --primary-dark: #2A8A98;
+  --primary-soft: rgba(63,184,201,0.12);
+  --secondary: #E85A2C;
+  --secondary-dark: #C0431A;
+  --accent-yellow: #F5C842;
+  --accent-green: #7FCC3F;
+  --green-dark: #5FA12A;
+  --red: #DC3545;
+  --dark: #2D3033;
+  --darker: #1A1C1E;
+  --heading: #1A202C;
+  --body: #2D3748;
+  --muted: #718096;
+  --bg: #F7F9FC;
+  --surface: #FFFFFF;
+  --surface-soft: #EDF2F7;
+  --border: rgba(0,0,0,0.08);
+  --font-heading: 'Merriweather', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--body);
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(63,184,201,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(232,90,44,0.08) 0%, transparent 50%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  background: var(--dark);
+  color: white;
+  padding: 56px 24px 64px;
+  border-bottom: 5px solid var(--primary);
+}
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero-brand-name {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.hero-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-yellow);
+  background: rgba(245,200,66,0.12);
+  border: 1px solid rgba(245,200,66,0.4);
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.1;
+  margin-bottom: 22px;
+  letter-spacing: -0.02em;
+  max-width: 1100px;
+}
+.hero .lead {
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.5;
+  color: rgba(255,255,255,0.85);
+  max-width: 900px;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+.hero .lead strong { color: white; font-weight: 700; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.hero-meta-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.85);
+}
+.toc {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.toc-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.toc-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 8px;
+}
+.toc a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.toc a:hover { background: var(--primary); color: white; }
+.container { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+section { margin: 70px 0; scroll-margin-top: 80px; }
+section:first-child { margin-top: 0; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 3px solid var(--primary);
+}
+.section-num {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(63,184,201,0.30);
+}
+.section-num.warm { background: var(--secondary); box-shadow: 0 4px 12px rgba(232,90,44,0.30); }
+.section-num.yellow { background: var(--accent-yellow); color: var(--dark); box-shadow: 0 4px 12px rgba(245,200,66,0.40); }
+.section-num.green { background: var(--accent-green); box-shadow: 0 4px 12px rgba(127,204,63,0.30); }
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.15;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+}
+.section-intro {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--body);
+  max-width: 1000px;
+  margin-bottom: 24px;
+}
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 32px 28px 92px;
+  margin-bottom: 18px;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.step::before {
+  content: attr(data-step);
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 44px;
+  height: 44px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(63,184,201,0.30);
+}
+.step.warm::before { background: var(--secondary); box-shadow: 0 4px 10px rgba(232,90,44,0.30); }
+.step.green::before { background: var(--accent-green); box-shadow: 0 4px 10px rgba(127,204,63,0.30); }
+.step.yellow::before { background: var(--accent-yellow); color: var(--dark); box-shadow: 0 4px 10px rgba(245,200,66,0.40); }
+.step h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--heading);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.step h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--heading);
+  margin: 18px 0 8px;
+}
+.step p { font-size: 16px; line-height: 1.6; color: var(--body); margin-bottom: 10px; }
+.step ul, .step ol { padding-left: 22px; margin: 8px 0 10px; }
+.step ul li, .step ol li { font-size: 16px; line-height: 1.55; margin-bottom: 6px; }
+.callout {
+  background: linear-gradient(135deg, rgba(245,200,66,0.10), rgba(232,90,44,0.06));
+  border-left: 5px solid var(--accent-yellow);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.callout.danger {
+  background: linear-gradient(135deg, rgba(220,53,69,0.06), rgba(232,90,44,0.06));
+  border-left-color: var(--red);
+}
+.callout.success {
+  background: linear-gradient(135deg, rgba(127,204,63,0.08), rgba(63,184,201,0.06));
+  border-left-color: var(--accent-green);
+}
+.callout.info {
+  background: linear-gradient(135deg, rgba(63,184,201,0.08), rgba(63,184,201,0.04));
+  border-left-color: var(--primary);
+}
+code.inline {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: var(--surface-soft);
+  color: var(--secondary-dark);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  word-break: break-word;
+}
+.code-block {
+  background: var(--darker);
+  color: #E8EDF6;
+  padding: 22px 26px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border-left: 4px solid var(--primary);
+  margin: 14px 0;
+  position: relative;
+}
+.code-block.warm { border-left-color: var(--secondary); }
+.code-block.yellow { border-left-color: var(--accent-yellow); }
+.code-block.green { border-left-color: var(--accent-green); }
+.code-label {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.diagram {
+  background: var(--surface);
+  border: 2px dashed var(--primary);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 18px 0;
+  position: relative;
+}
+.diagram-title {
+  display: inline-block;
+  position: absolute;
+  top: -14px;
+  left: 20px;
+  background: var(--surface);
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-dark);
+}
+.browser {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+  margin: 16px 0;
+  border: 1px solid var(--border);
+}
+.browser-bar {
+  background: #E5E9EE;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.browser-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FF5F57;
+}
+.browser-dot:nth-child(2) { background: #FEBC2E; }
+.browser-dot:nth-child(3) { background: #28C840; }
+.browser-url {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: white;
+  padding: 5px 12px;
+  border-radius: 6px;
+  flex: 1;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.browser-content { padding: 22px 24px; font-size: 14px; background: white; }
+.browser-content h5 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--heading);
+  margin-bottom: 10px;
+}
+.browser-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 13px;
+}
+.browser-row:last-child { border-bottom: none; }
+.browser-row .label { font-weight: 600; color: var(--heading); flex: 1; }
+.browser-row .pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  letter-spacing: 0.06em;
+}
+.browser-row .pill.warm { background: rgba(232,90,44,0.10); color: var(--secondary-dark); }
+.browser-row .pill.green { background: rgba(127,204,63,0.12); color: var(--green-dark); }
+.browser-arrow {
+  display: inline-block;
+  background: var(--accent-yellow);
+  color: var(--dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.qa {
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 12px 0;
+  overflow: hidden;
+}
+.qa summary {
+  padding: 16px 22px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--heading);
+  font-size: 16px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-soft);
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  width: 24px;
+  text-align: center;
+}
+.qa[open] summary::before { content: '−'; }
+.qa[open] summary { background: var(--primary-soft); }
+.qa-body { padding: 18px 22px 20px 58px; font-size: 15px; line-height: 1.6; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.card.primary { border-top: 5px solid var(--primary); }
+.card.warm { border-top: 5px solid var(--secondary); }
+.card.green { border-top: 5px solid var(--accent-green); }
+.card.yellow { border-top: 5px solid var(--accent-yellow); }
+.card h4 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+.card p { font-size: 14px; line-height: 1.55; color: var(--body); }
+.card .price {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+.final-cta {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+  color: white;
+  border-radius: 18px;
+  padding: 40px;
+  margin: 24px 0;
+}
+.final-cta h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 26px;
+  margin-bottom: 14px;
+  color: white;
+}
+.final-cta p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 14px;
+}
+.repo-url {
+  background: var(--accent-yellow);
+  color: var(--dark);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 22px;
+  border-radius: 10px;
+  display: inline-block;
+  margin: 12px 0;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(245,200,66,0.30);
+  word-break: break-all;
+}
+a.link {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--primary-dark);
+}
+a.link:hover { color: var(--secondary-dark); border-bottom-style: solid; }
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 48px 24px;
+  text-align: center;
+  margin-top: 80px;
+}
+footer .footer-name {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+footer .footer-org {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+footer .footer-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 14px;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.anim { animation: fadeUp 0.5s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .anim { animation: none; opacity: 1; } }
+@media print {
+  body { background: white; }
+  .hero, .final-cta { background: white; color: var(--heading); }
+  .toc { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner anim">
+    <div class="hero-brand-name">IA MASTERS ACADEMY</div>
+    <div class="hero-brand-sub">Guía paso a paso · Adaptación operativa para Codex</div>
+    <div class="hero-tag">Plantilla replicable · misma lógica, mismo flujo, otro agente</div>
+    <h1>Crea tu sistema agéntico para generar, revisar y publicar contenido en redes sociales con Codex.</h1>
+    <p class="lead">
+      Esta versión mantiene la estructura del documento original, pero <strong>cambia las instrucciones para que el centro de todo sea Codex</strong>: skills, workspace local, automatizaciones y un flujo conversacional que puedas repetir sin rehacer nada desde cero.
+    </p>
+    <div class="hero-meta">
+      <span class="hero-meta-pill">⏱ Setup primer arranque: ~25-35 min</span>
+      <span class="hero-meta-pill">💸 Coste real: &lt; 5€/mes si usas Fal solo para imágenes</span>
+      <span class="hero-meta-pill">🛠 Stack: Codex · Skills · Fal · Upload-Post · Groq</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <span class="toc-label">Ir a</span>
+    <a href="#0">0 · Qué vas a construir</a>
+    <a href="#1">1 · Requisitos</a>
+    <a href="#2">2 · Cuentas</a>
+    <a href="#3">3 · Codex + skills</a>
+    <a href="#4">4 · Crear la skill</a>
+    <a href="#5">5 · Brief de marca</a>
+    <a href="#6">6 · Primer post</a>
+    <a href="#7">7 · Imagen</a>
+    <a href="#8">8 · Publicación</a>
+    <a href="#9">9 · Automatizar</a>
+    <a href="#10">10 · Bonus</a>
+    <a href="#11">11 · FAQ</a>
+    <a href="#12">12 · Cierre</a>
+  </div>
+</nav>
+
+<div class="container">
+  <section id="0">
+    <div class="section-header">
+      <div class="section-num warm">0</div>
+      <h2>Qué vas a construir exactamente</h2>
+    </div>
+    <p class="section-intro">
+      Al final de esta guía vas a tener un <strong>sistema de trabajo en Codex</strong> que recibe una idea, una URL, un PDF, un audio o un vídeo, construye el ángulo, redacta piezas por red, propone la imagen y deja listo el paso de publicación.
+    </p>
+
+    <div class="diagram">
+      <span class="diagram-title">El flujo completo adaptado a Codex</span>
+      <svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de la skill content-engine adaptada a Codex">
+        <rect x="20" y="40" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#E85A2C" stroke-width="2"/>
+        <text x="105" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">INPUT</text>
+        <text x="105" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">idea · URL · PDF</text>
+        <text x="105" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">audio · vídeo</text>
+
+        <path d="M 195 80 L 240 80" stroke="#3FB8C9" stroke-width="3" fill="none" marker-end="url(#arrow0)"/>
+
+        <rect x="245" y="40" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#3FB8C9" stroke-width="2"/>
+        <text x="330" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">BRIEF DE MARCA</text>
+        <text x="330" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">8-10 preguntas</text>
+        <text x="330" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">solo la 1ª vez</text>
+
+        <path d="M 420 80 L 465 80" stroke="#3FB8C9" stroke-width="3" fill="none" marker-end="url(#arrow0)"/>
+
+        <rect x="470" y="40" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#3FB8C9" stroke-width="2"/>
+        <text x="555" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">CODIFICA EL PROCESO</text>
+        <text x="555" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">skill + memoria</text>
+        <text x="555" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">workspace local</text>
+
+        <path d="M 645 80 L 690 80" stroke="#3FB8C9" stroke-width="3" fill="none" marker-end="url(#arrow0)"/>
+
+        <rect x="695" y="40" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#3FB8C9" stroke-width="2"/>
+        <text x="780" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">5 PIEZAS</text>
+        <text x="780" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">LinkedIn · X · IG</text>
+        <text x="780" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">YouTube · TikTok</text>
+
+        <path d="M 780 130 L 780 175" stroke="#3FB8C9" stroke-width="3" fill="none" marker-end="url(#arrow0)"/>
+
+        <rect x="695" y="180" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#F5C842" stroke-width="2"/>
+        <text x="780" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">IMAGEN</text>
+        <text x="780" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">Codex nativo o Fal</text>
+        <text x="780" y="243" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">según ruta elegida</text>
+
+        <path d="M 690 220 L 645 220" stroke="#3FB8C9" stroke-width="3" fill="none" marker-end="url(#arrow0)"/>
+
+        <rect x="470" y="180" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#3FB8C9" stroke-width="2"/>
+        <text x="555" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">REVISIÓN</text>
+        <text x="555" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">caption + visual</text>
+        <text x="555" y="243" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">OK explícito</text>
+
+        <path d="M 465 220 L 420 220" stroke="#3FB8C9" stroke-width="3" fill="none" marker-end="url(#arrow0)"/>
+
+        <rect x="245" y="180" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#7FCC3F" stroke-width="2"/>
+        <text x="330" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">PUBLICA</text>
+        <text x="330" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">Upload-Post API</text>
+        <text x="330" y="243" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">o salida preparada</text>
+
+        <path d="M 240 220 L 195 220" stroke="#3FB8C9" stroke-width="3" fill="none" marker-end="url(#arrow0)"/>
+
+        <rect x="20" y="180" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#7FCC3F" stroke-width="2"/>
+        <text x="105" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#1A202C">SALIDA FINAL</text>
+        <text x="105" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">copys, imágenes,</text>
+        <text x="105" y="243" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#718096">URLs o draft listo</text>
+
+        <text x="500" y="310" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#3FB8C9">↻ La 2ª vez salta la entrevista. La 10ª vez tardas ~2-3 minutos.</text>
+
+        <defs>
+          <marker id="arrow0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3FB8C9"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="callout info">
+      <strong>La idea clave no cambia:</strong> no estás aprendiendo una herramienta concreta. Estás aprendiendo a <strong>orquestar un flujo repetible</strong> y a meterlo dentro de un agente que trabaja contigo.
+    </div>
+  </section>
+
+  <section id="1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Requisitos previos</h2>
+    </div>
+    <p class="section-intro">
+      Antes de tocar nada, asegúrate de tener cubierto esto. Si te falta cualquiera de las tres primeras piezas, resuélvelo primero.
+    </p>
+
+    <div class="cards">
+      <div class="card primary">
+        <h4>1 · Codex Desktop</h4>
+        <p>Hazlo desde el ordenador y con acceso a un workspace local. La gracia de Codex aquí es que guarda archivos, recuerda estructura y puede automatizar pasos.</p>
+        <div class="price">Necesitas una sesión de Codex con skills y workspace</div>
+      </div>
+      <div class="card warm">
+        <h4>2 · Una tarjeta para Fal.ai</h4>
+        <p>Solo si quieres la ruta PRO de imagen. Con 5€ arrancas y te dura bastante. Si no, puedes usar imagen nativa de Codex o pedir solo el prompt.</p>
+        <div class="price">~5€ cargados duran muchas iteraciones</div>
+      </div>
+      <div class="card green">
+        <h4>3 · Tus redes conectables</h4>
+        <p>LinkedIn, Instagram y las que quieras publicar de verdad. Upload-Post las centraliza y te evita publicar una por una.</p>
+        <div class="price">Gratis mientras uses tus cuentas existentes</div>
+      </div>
+      <div class="card yellow">
+        <h4>4 · Cuenta Groq (opcional)</h4>
+        <p>Solo si vas a pasarle notas de voz, podcasts, vídeos o audios como materia prima para contenido.</p>
+        <div class="price">Free tier suficiente para empezar</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Comprueba ahora mismo:</strong> abre Codex, entra al workspace y valida que puedes trabajar con archivos. Si además tu sesión tiene acceso a skills, mejor todavía.
+    </div>
+  </section>
+
+  <section id="2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Crear y configurar las 3 cuentas</h2>
+    </div>
+    <p class="section-intro">
+      Igual que en la guía original, lo más eficiente es dejar las cuentas listas antes de construir la skill.
+    </p>
+
+    <div class="step warm" data-step="1">
+      <h3>Fal.ai · Para la ruta PRO de imagen</h3>
+      <p>Usa Fal si quieres un modelo externo concreto, coste controlado y una ruta muy predecible para generación visual.</p>
+      <ol>
+        <li>Abre <a class="link" href="https://fal.ai/dashboard" target="_blank" rel="noopener">fal.ai/dashboard</a> y crea tu cuenta.</li>
+        <li>Carga el mínimo de crédito.</li>
+        <li>Ve a <strong>API Keys</strong>.</li>
+        <li>Crea una key llamada <code class="inline">codex-content-engine</code>.</li>
+        <li>Guárdala como si fuera una contraseña.</li>
+      </ol>
+      <div class="callout danger"><strong>No la subas a GitHub ni la pegues en texto plano</strong>. Se guarda en un archivo local o en el sistema que uses para secretos.</div>
+    </div>
+
+    <div class="step warm" data-step="2">
+      <h3>Upload-Post · Para publicar sin ir red por red</h3>
+      <p>La lógica aquí no cambia: una sola API que conecta tus perfiles y centraliza la publicación.</p>
+      <ol>
+        <li>Abre <a class="link" href="https://app.upload-post.com/" target="_blank" rel="noopener">app.upload-post.com</a> y crea cuenta.</li>
+        <li>Crea un perfil tipo <code class="inline">marca-personal</code> o <code class="inline">empresa-x</code>.</li>
+        <li>Conecta las redes que usarás de verdad.</li>
+        <li>Crea una API key.</li>
+        <li>Guarda dos datos: <code class="inline">UPLOAD_POST_API_KEY</code> y <code class="inline">UPLOAD_POST_PROFILE</code>.</li>
+      </ol>
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-url">https://app.upload-post.com/profiles</span>
+        </div>
+        <div class="browser-content">
+          <h5>Profile: <code class="inline">marca-personal</code></h5>
+          <div class="browser-row"><span class="label">LinkedIn</span><span class="pill green">OK</span></div>
+          <div class="browser-row"><span class="label">Instagram</span><span class="pill green">OK</span></div>
+          <div class="browser-row"><span class="label">Necesitas para Codex</span><span class="browser-arrow">perfil + API key</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step warm" data-step="3">
+      <h3>Groq · Solo si tu input va a ser audio o vídeo</h3>
+      <p>Si vas a trabajar con texto, enlaces y PDFs, puedes saltarte esto.</p>
+      <ol>
+        <li>Abre <a class="link" href="https://groq.com/" target="_blank" rel="noopener">groq.com</a>.</li>
+        <li>Entra a la consola.</li>
+        <li>Crea una API key llamada <code class="inline">codex-content-engine</code>.</li>
+      </ol>
+      <div class="callout info">La usarás para transcripción rápida cuando el input no sea texto.</div>
+    </div>
+
+    <div class="callout success">
+      Antes de seguir, deja anotado esto: <code class="inline">FAL_KEY</code>, <code class="inline">UPLOAD_POST_API_KEY</code>, <code class="inline">UPLOAD_POST_PROFILE</code> y, si aplica, <code class="inline">GROQ_API_KEY</code>.
+    </div>
+  </section>
+
+  <section id="3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Entender el ecosistema de skills en Codex</h2>
+    </div>
+    <p class="section-intro">
+      La adaptación importante aquí es conceptual: en lugar de pensar “chat que responde”, piensa “agente con instrucciones persistentes, archivos, herramientas y automatizaciones”.
+    </p>
+
+    <h3 style="font-family:var(--font-heading);font-weight:800;font-size:22px;color:var(--heading);margin-bottom:14px;">Qué es una skill en Codex</h3>
+    <p>
+      Una skill es un paquete de instrucciones reutilizables para que Codex ejecute un proceso de una forma concreta. En la práctica, es el sitio donde dejas definido <strong>cómo debe comportarse el sistema</strong> cuando le pides una tarea repetitiva.
+    </p>
+
+    <h3 style="font-family:var(--font-heading);font-weight:800;font-size:22px;color:var(--heading);margin:24px 0 14px;">Skill-Creator: la forma rápida de estructurarlo</h3>
+    <p>
+      Si tu sesión de Codex tiene disponible <code class="inline">skill-creator</code>, úsala. Si no, puedes construir la skill manualmente en el repo, pero <strong>skill-creator te ahorra la arquitectura inicial</strong>.
+    </p>
+
+    <div class="step" data-step="1">
+      <h3>Cómo arrancar Skill-Creator en Codex</h3>
+      <ol>
+        <li>Abre un workspace nuevo para este sistema.</li>
+        <li>En una conversación nueva, pídele a Codex que use <code class="inline">skill-creator</code>.</li>
+        <li>Explícale el objetivo de negocio antes de hablar de carpetas o archivos.</li>
+        <li>Haz que te devuelva primero la estructura, luego los prompts, luego el flujo.</li>
+      </ol>
+      <div class="callout info">En Codex conviene pensar la skill como un sistema de trabajo, no solo como un prompt largo.</div>
+    </div>
+
+    <div class="code-block warm"><span class="code-label">Prompt 1 · arrancar</span>Quiero crear una skill nueva para Codex usando skill-creator.
+
+Se llama content-engine.
+
+Objetivo: generar contenido para redes sociales a partir de ideas,
+URLs, PDFs, audios o vídeos. Debe adaptar el tono a la marca del
+usuario, producir piezas por red, preparar una propuesta visual y
+dejar lista la publicación.
+
+Quiero que lo construyamos paso a paso.</div>
+
+    <div class="code-block warm"><span class="code-label">Prompt 2 · brief</span>La skill tiene que empezar haciendo una entrevista de marca de 8 a 10
+preguntas. Al final debe convertir las respuestas en un brief
+estructurado y reutilizable dentro del workspace.
+
+Quiero validarlo antes de guardarlo.</div>
+
+    <div class="code-block warm"><span class="code-label">Prompt 3 · inputs</span>La skill tiene que aceptar input flexible: idea suelta, URL, PDF,
+audio, vídeo o artículo.
+
+Si recibe audio o vídeo, prepara el flujo de transcripción con Groq.
+Si recibe URL, extrae y resume el contenido antes de proponer ángulos.
+Si recibe PDF, léelo y conviértelo en materia prima para contenido.</div>
+  </section>
+
+  <section id="4">
+    <div class="section-header">
+      <div class="section-num green">4</div>
+      <h2>Crear la skill content-engine en Codex</h2>
+    </div>
+    <p class="section-intro">
+      Aquí cambia el atajo: en vez de instalar una skill pensada para Claude, lo más limpio es pedirle a Codex que la genere directamente para su propio entorno.
+    </p>
+
+    <div class="step green" data-step="1">
+      <h3>El comando base</h3>
+      <p>Abre una conversación nueva en Codex y pega esto:</p>
+      <div class="code-block green"><span class="code-label">Copy</span>Quiero crear en este workspace una skill llamada content-engine
+adaptada a Codex.
+
+Usa skill-creator si está disponible.
+
+La skill debe:
+1. Hacer entrevista de marca.
+2. Guardar el brief de forma reutilizable.
+3. Aceptar ideas, URLs, PDFs, audios o vídeos.
+4. Generar piezas para LinkedIn, X, Instagram, YouTube y TikTok.
+5. Proponer o generar imagen.
+6. Preparar el paso de publicación.
+
+Guíame paso a paso y no saltes ninguna decisión importante.</div>
+
+      <p>Codex debería ayudarte a:</p>
+      <ol>
+        <li>Definir la estructura del repositorio o carpeta de la skill.</li>
+        <li>Crear las instrucciones base.</li>
+        <li>Definir dónde vive el brief de marca.</li>
+        <li>Preparar archivos de configuración o secretos locales.</li>
+        <li>Separar claramente generación, revisión y publicación.</li>
+      </ol>
+    </div>
+
+    <h3 style="font-family:var(--font-heading);font-weight:800;font-size:22px;color:var(--heading);margin:28px 0 14px;">Qué hacer si algo falla</h3>
+
+    <details class="qa">
+      <summary>Codex no tiene skill-creator en esta sesión</summary>
+      <div class="qa-body">No pasa nada. Dile directamente que cree la estructura manualmente: instrucciones, brief, flujo y automatizaciones. El concepto es el mismo.</div>
+    </details>
+
+    <details class="qa">
+      <summary>No quiero guardar claves en el repo</summary>
+      <div class="qa-body">Correcto. Pide que las deje en un archivo local no versionado o que use variables de entorno fuera del repositorio.</div>
+    </details>
+
+    <details class="qa">
+      <summary>Solo quiero generar contenido, no publicar todavía</summary>
+      <div class="qa-body">Pide que la fase final deje un payload o borrador listo, sin ejecutar la publicación real.</div>
+    </details>
+  </section>
+
+  <section id="5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>La entrevista de marca · 9 preguntas</h2>
+    </div>
+    <p class="section-intro">
+      Esto sigue siendo exactamente igual de importante. Si el brief es genérico, todo lo demás sale genérico.
+    </p>
+
+    <div class="step" data-step="1">
+      <h3>1. Identidad y posicionamiento</h3>
+      <p>Quién eres, para quién trabajas y qué problema resuelves en una sola frase.</p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>2. Cliente ideal</h3>
+      <p>Qué tipo de cliente, industria, tamaño y patrón común tienen tus mejores casos.</p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>3. Diferenciación</h3>
+      <p>Qué haces tú que los demás normalmente no hacen o no hacen igual.</p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>4. Convicciones fuertes</h3>
+      <p>Qué ideas defiendes con fuerza aunque parte del mercado piense distinto.</p>
+    </div>
+    <div class="step" data-step="5">
+      <h3>5. Tono y voz</h3>
+      <p>Tres adjetivos sobre tu voz y una cosa que no quieres sonar nunca.</p>
+    </div>
+    <div class="step" data-step="6">
+      <h3>6. Temas core + anti-temas</h3>
+      <p>De qué sí hablas y qué no quieres tocar porque te aleja de tu posicionamiento.</p>
+    </div>
+    <div class="step" data-step="7">
+      <h3>7. Pruebas y casos reales</h3>
+      <p>Datos, resultados, ejemplos y transformaciones concretas.</p>
+    </div>
+    <div class="step" data-step="8">
+      <h3>8. CTA principal</h3>
+      <p>Qué quieres que haga la gente cuando conecte con tu contenido.</p>
+    </div>
+    <div class="step" data-step="9">
+      <h3>9. Redes activas</h3>
+      <p>Qué canales te importan de verdad y en cuáles tiene sentido generar piezas.</p>
+    </div>
+
+    <div class="callout success">
+      Cuando Codex te devuelva el brief, revísalo y afínalo. Este archivo es el activo central del sistema.
+    </div>
+  </section>
+
+  <section id="6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Tu primer post end-to-end</h2>
+    </div>
+    <p class="section-intro">
+      El primer ciclo sirve para validar tono, criterio y formato. No lo midas solo por velocidad; mídelo por cuánto se parece a ti.
+    </p>
+
+    <div class="step" data-step="1">
+      <h3>Paso 1 · Darle el input</h3>
+      <p>Puedes usar una fuente larga, como el artículo de Anthropic sobre 81.000 entrevistas:</p>
+      <div class="repo-url" style="font-size:13px;">https://www.anthropic.com/features/81k-interviews</div>
+      <div class="code-block"><span class="code-label">Copy</span>Crea contenido sobre este artículo:
+https://www.anthropic.com/features/81k-interviews
+
+Usa mi brief de marca y dame 2 o 3 ángulos antes de redactar.</div>
+    </div>
+
+    <div class="step" data-step="2">
+      <h3>Paso 2 · Elegir ángulo</h3>
+      <p>Haz que Codex te proponga ángulos antes de escribir. No empieces por los captions.</p>
+      <div class="code-block"><span class="code-label">Output esperado</span>Te propongo 3 ángulos:
+
+A) La herramienta no es la ventaja: la estructura sí.
+B) Automatizar caos solo acelera caos.
+C) Por qué los side-projects capturan antes el valor de la IA.
+
+¿Cuál seguimos?</div>
+    </div>
+
+    <div class="step" data-step="3">
+      <h3>Paso 3 · Recibir las 5 piezas</h3>
+      <p>Pídele una salida separada por red. Revísala una por una.</p>
+      <ul>
+        <li>“Reescribe LinkedIn con más autoridad y menos emojis”.</li>
+        <li>“Instagram está demasiado corporativo; hazlo más cercano”.</li>
+        <li>“En X quiero una versión más seca y directa”.</li>
+      </ul>
+    </div>
+
+    <div class="callout info">
+      Los micro-ajustes de las primeras 3 a 5 iteraciones son los que convierten esto en <strong>tu sistema</strong> y no en un generador genérico.
+    </div>
+  </section>
+
+  <section id="7">
+    <div class="section-header">
+      <div class="section-num yellow">7</div>
+      <h2>Generar la imagen · 2 rutas</h2>
+    </div>
+    <p class="section-intro">
+      En Codex tienes dos formas realistas de resolver la parte visual: usar capacidad nativa de generación si la sesión la tiene disponible, o usar Fal para una ruta más controlada y explícita.
+    </p>
+
+    <div class="cards">
+      <div class="card primary">
+        <h4>Ruta 1 · Codex nativo</h4>
+        <p>La más simple. Pides la imagen directamente en la conversación y revisas el resultado inline. Ideal para validar rápido.</p>
+        <div class="price">Menos setup, más velocidad</div>
+      </div>
+      <div class="card warm">
+        <h4>Ruta 2 · Fal.ai</h4>
+        <p>Útil si quieres fijar un modelo externo, medir coste por imagen y mantener la lógica independiente del agente.</p>
+        <div class="price">Más control, más explícita</div>
+      </div>
+    </div>
+
+    <div class="code-block yellow"><span class="code-label">Prompt visual</span>Genera una imagen para acompañar este post.
+
+Objetivo: parar el scroll en LinkedIn.
+Formato: 1:1 o 16:9 según convenga.
+Estilo: editorial, limpio, alto contraste.
+Texto en imagen: solo el dato o idea principal, sin ruido.
+Idioma: español.
+
+Antes de generarla, dime en una línea qué concepto visual vas a usar.</div>
+
+    <div class="callout">
+      Si vas por Fal, haz que Codex primero te devuelva el prompt exacto y luego ejecute o prepare la llamada. Si vas por ruta nativa, usa el mismo criterio visual y compara.
+    </div>
+  </section>
+
+  <section id="8">
+    <div class="section-header">
+      <div class="section-num green">8</div>
+      <h2>Publicar en directo</h2>
+    </div>
+    <p class="section-intro">
+      La recomendación aquí es meter siempre una revisión humana final antes de publicar de verdad.
+    </p>
+
+    <div class="step green" data-step="1">
+      <h3>El comando</h3>
+      <div class="code-block green"><span class="code-label">Copy</span>Muéstrame la versión final para LinkedIn e Instagram con:
+1. caption final
+2. imagen elegida
+3. red destino
+4. CTA
+
+No publiques todavía. Espera mi OK explícito.</div>
+    </div>
+
+    <div class="step green" data-step="2">
+      <h3>El OK final</h3>
+      <div class="code-block green"><span class="code-label">Copy</span>Sí. Publica la pieza de LinkedIn en LinkedIn y la de Instagram
+en Instagram. Cuando termines, devuélveme las URLs publicadas
+o el resultado exacto de la ejecución.</div>
+    </div>
+
+    <div class="callout success">
+      Si todavía no quieres publicar en vivo, cambia este paso por “genera el payload final y guárdalo como draft”.
+    </div>
+  </section>
+
+  <section id="9">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <h2>Convertirlo en rutina automática</h2>
+    </div>
+    <p class="section-intro">
+      Aquí sí cambia bastante respecto a Claude: en Codex lo natural es usar <strong>automatizaciones</strong>, no solo repetir prompts manualmente.
+    </p>
+
+    <div class="step" data-step="1">
+      <h3>Heartbeat o cron: cuál usar</h3>
+      <ul>
+        <li><strong>Heartbeat:</strong> si quieres que este mismo hilo te despierte más tarde y siga.</li>
+        <li><strong>Cron:</strong> si quieres una ejecución recurrente desacoplada del hilo actual.</li>
+      </ul>
+    </div>
+
+    <div class="step" data-step="2">
+      <h3>Prompt para la rutina diaria</h3>
+      <div class="code-block"><span class="code-label">Copy</span>Crea una automatización diaria para que a las 09:30 me pida
+una idea, enlace o fuente, y luego ejecute el flujo de content-engine
+hasta dejar captions e imagen listos para revisión.</div>
+    </div>
+
+    <div class="step" data-step="3">
+      <h3>Prompt para batch semanal</h3>
+      <div class="code-block"><span class="code-label">Copy</span>Crea una automatización semanal que los domingos me ayude a
+preparar 3 a 5 piezas para la semana siguiente usando mi brief
+actual y las fuentes que le deje en la carpeta del proyecto.</div>
+    </div>
+  </section>
+
+  <section id="10">
+    <div class="section-header">
+      <div class="section-num warm">10</div>
+      <h2>Bonus · Las 2 rutinas de productividad adaptadas a Codex</h2>
+    </div>
+    <p class="section-intro">
+      Este bloque mantiene el espíritu del original: usar el mismo agente no solo para contenido, sino también para revisar día y semana.
+    </p>
+
+    <h3 style="font-family:var(--font-heading);font-weight:800;font-size:22px;color:var(--heading);margin:24px 0 14px;">Rutina DIARIA · 5 minutos por la mañana</h3>
+    <div class="code-block warm"><span class="code-label">Copy</span>Lee antes de responder:
+1. Mi archivo principal de tareas pendientes.
+2. El resumen diario más reciente, si existe.
+3. Notas o memorias de proyectos activas.
+
+Quiero esta salida:
+- Qué cerré ayer
+- Top 3 de hoy
+- Tarea de rescate de 15 minutos
+- Qué puedo delegar
+- Qué está parado hace más de 5 días
+
+Tono: directo, cálido, sin rodeos. En español.</div>
+
+    <h3 style="font-family:var(--font-heading);font-weight:800;font-size:22px;color:var(--heading);margin:32px 0 14px;">Rutina SEMANAL · 30 minutos los domingos</h3>
+    <div class="code-block warm"><span class="code-label">Copy</span>Lee antes de responder:
+1. Mi archivo de tareas.
+2. Los resúmenes diarios de los últimos 7 días.
+3. Las notas o memorias de proyecto.
+4. La revisión semanal anterior, si existe.
+
+Quiero esta salida:
+- Velocidad de la semana
+- Highlights reales
+- Tareas zombies
+- Cambios de cuadrante propuestos
+- 3 objetivos concretos para la semana siguiente
+- Qué conviene delegar
+
+Tono: directo, cálido, sin rodeos. En español.</div>
+
+    <div class="callout success">
+      En Codex estas rutinas se benefician mucho de tener rutas de archivos claras y nombres consistentes. Ese orden hace toda la diferencia.
+    </div>
+  </section>
+
+  <section id="11">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+
+    <details class="qa">
+      <summary>¿Necesito saber programar?</summary>
+      <div class="qa-body">No para usar el flujo. Sí ayuda entender la lógica del sistema, pero la parte importante es saber explicarle bien a Codex qué quieres que haga y cómo quieres revisar el resultado.</div>
+    </details>
+
+    <details class="qa">
+      <summary>¿Esto va mejor como chat o como repo?</summary>
+      <div class="qa-body">Como repo o workspace. La ventaja de Codex aquí es que vive con archivos, instrucciones y automatizaciones. Así no dependes de “recordarle todo” cada vez.</div>
+    </details>
+
+    <details class="qa">
+      <summary>¿La parte de publicación tiene que estar activa desde el principio?</summary>
+      <div class="qa-body">No. De hecho, la mejor práctica es arrancar solo con brief + generación + revisión. Cuando el tono ya suena a ti, activas publicación.</div>
+    </details>
+
+    <details class="qa">
+      <summary>¿Puedo usar dos marcas distintas?</summary>
+      <div class="qa-body">Sí. Lo limpio es tener dos briefs separados y, si el volumen lo justifica, dos perfiles distintos en Upload-Post.</div>
+    </details>
+
+    <details class="qa">
+      <summary>¿Fal es obligatorio?</summary>
+      <div class="qa-body">No. Puedes usar generación nativa o pedir solo prompts visuales. Fal entra cuando quieres más control o una ruta visual específica.</div>
+    </details>
+
+    <details class="qa">
+      <summary>¿Qué cambia de verdad respecto al documento original?</summary>
+      <div class="qa-body">Cambia el agente central. Aquí la lógica se diseña pensando en Codex: workspace local, skills reutilizables, automatizaciones, archivos persistentes y revisión más cercana a un flujo de proyecto que a un chat aislado.</div>
+    </details>
+  </section>
+
+  <section id="12">
+    <div class="section-header">
+      <div class="section-num yellow">12</div>
+      <h2>Recursos · próximos pasos</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card primary">
+        <h4>HTML adaptado</h4>
+        <p>Este documento ya listo para abrir, revisar y seguir como guía operativa.</p>
+        <div class="price">Base inmediata para construir el sistema en Codex</div>
+      </div>
+      <div class="card warm">
+        <h4>Artículo fuente</h4>
+        <p>El mismo input largo usado en el ejemplo del flujo.</p>
+        <a class="link" href="https://www.anthropic.com/features/81k-interviews" target="_blank" rel="noopener">anthropic.com/features/81k-interviews</a>
+      </div>
+      <div class="card green">
+        <h4>Fal.ai</h4>
+        <p>Ruta visual PRO para imágenes.</p>
+        <a class="link" href="https://fal.ai/dashboard" target="_blank" rel="noopener">fal.ai/dashboard</a>
+      </div>
+      <div class="card yellow">
+        <h4>Upload-Post</h4>
+        <p>Centraliza la publicación de tus perfiles sociales.</p>
+        <a class="link" href="https://app.upload-post.com/" target="_blank" rel="noopener">app.upload-post.com</a>
+      </div>
+    </div>
+
+    <div class="final-cta anim" style="margin-top:40px;">
+      <h3>El siguiente paso práctico</h3>
+      <p>
+        No te vayas a “mejorar la arquitectura” antes de validar el flujo. Primero consigue esto: <strong>brief bueno, 1 input largo, 5 piezas útiles, 1 imagen que sí publicarías y una revisión final clara</strong>.
+      </p>
+      <p>
+        Cuando eso funcione una vez, recién ahí conviértelo en automatización. Esa secuencia te ahorra semanas de ruido.
+      </p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-name">IA MASTERS ACADEMY</div>
+  <div class="footer-org">Versión adaptada a Codex</div>
+  <div class="footer-meta">Mismo sistema, mismo objetivo, implementación orientada a Codex</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+content-engine-runtime/config/.env
+content-engine-runtime/config/.env.local
+content-engine-runtime/images/
+content-engine-runtime/published/

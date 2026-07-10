@@ -1,0 +1,92 @@
+brand_name: ""
+owner_name: ""
+one_line_positioning: ""
+audience:
+  primary: ""
+  role: ""
+  industry: ""
+  company_size: ""
+problems_we_solve:
+  - ""
+differentiators:
+  - ""
+convictions:
+  - ""
+voice:
+  adjectives:
+    - ""
+    - ""
+    - ""
+  avoid:
+    - ""
+topics:
+  core:
+    - ""
+  anti_topics:
+    - ""
+proof:
+  cases:
+    - title: ""
+      problem: ""
+      outcome: ""
+cta:
+  primary: ""
+  secondary: ""
+channels:
+  active:
+    - LinkedIn
+  priority:
+    - LinkedIn
+visual_direction:
+  style: 'Ejemplo: "Editorial, limpio y ejecutivo, pensado primero para mobile, con una idea por slide y sin encabezados superiores tipo firma o nameplate dentro de las placas."'
+  logo_usage: ""
+  formats:
+    linkedin_feed: 'Ejemplo: "1080x1350 px 4:5 como formato principal de feed."'
+    instagram_feed: 'Ejemplo: "1080x1350 px 4:5 por defecto para feed."'
+    carousel_pdf: 'Ejemplo: "Carruseles para LinkedIn exportados en PDF."'
+  carousel_rules:
+    slide_count: 'Ejemplo: "Ideal 7 a 12 slides; maximo 15; una idea por pagina."'
+    reading_density: 'Ejemplo: "No mas de 30 a 50 palabras por slide."'
+    safe_margins: 'Ejemplo: "Mantener 80 a 100 px internos de margen."'
+    progression: 'Ejemplo: "Usar numeracion visible tipo 1/10, 2/10, 3/10."'
+    cover_logic: 'Ejemplo: "La portada debe detener el scroll y vender el segundo slide."'
+    structure: 'Ejemplo: "Portada, contexto, desarrollo, framework y cierre."'
+    mobile_first: 'Ejemplo: "Si a media escala no se lee rapido, simplificar."'
+  typography_rules:
+    families: 'Ejemplo: "Usar como maximo 2 familias tipograficas, preferentemente sans-serif."'
+    title_size: 'Ejemplo: "Titulares equivalentes a 60-80 px en 1080x1350."'
+    subtitle_size: 'Ejemplo: "Subtitulos equivalentes a 40-50 px."'
+    body_size: 'Ejemplo: "Texto equivalente a 28-36 px, priorizando legibilidad."'
+  colors:
+    - ""
+  recurring_elements:
+    - 'Ejemplo: "Marca resuelta desde color, composicion y tipografia, sin headers superiores por defecto"'
+  avoid:
+    - 'Ejemplo: "Encabezados superiores con nombre, cargo o descriptor de marca dentro de la pieza"'
+notes: ""
+content_rules:
+  hashtags:
+    enabled: true
+    guidance: ""
+  copywriting:
+    hook_style: ""
+    narrative_tension: 'Ejemplo: "Sostener una tension clara entre creencia comun y realidad operativa durante toda la pieza."'
+    sentence_style: 'Ejemplo: "Usar frases cortas, pausas visibles y remates contundentes para mejorar el ritmo visual."'
+    authority_style: ""
+    cta_style: 'Ejemplo: "Cuando el CTA sea una pregunta, hablar en segunda persona y referirse a tu empresa o tu operacion, evitando formulaciones impersonales como una PyME."'
+    perspective_style: ""
+    structure_style: ""
+    pain_style: ""
+    polarization_style: ""
+    linkedin_personalization: ""
+    mental_anchors: 'Ejemplo: "Incluir una o dos frases ancla breves, memorables y compartibles en cada pieza."'
+    emoji_style: ""
+    content_mix:
+      stories_real_cases: ""
+      strong_opinions: ""
+      frameworks_methods: ""
+      soft_sell: ""
+    examples:
+      - ""
+    emoji_examples:
+      - ""
